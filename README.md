@@ -2,6 +2,8 @@
 
 2027/4/24（六）–5/1（六），8 天 7 夜。為旅伴共用設計的繁體中文旅行網站，支援手機與電腦。
 
+網站：https://yclamd.github.io/ko/
+
 ## 本機開啟
 
 需要 Node.js 22 以上。網站本身沒有執行期套件依賴。
@@ -66,6 +68,10 @@ CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' npm r
 ```
 
 測試涵蓋旅程日期與資料引用、行事曆格式，以及桌機／手機的景點點選、路線詳情、日期切換、分享、清單儲存、下載與版面溢出。
+
+## GitHub Pages
+
+已啟用 GitHub Pages，使用 `.github/workflows/deploy.yml`。推送到 `main` 或手動執行 Deploy travel website，即可建置並更新公開網站。
 
 ## 個人資料
 
