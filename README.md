@@ -26,7 +26,7 @@ npm run preview
 - A clickable Japanese-style illustrated map of Kyoto and Osaka, drawn in SVG with streets, rivers, landmarks, seasonal details and all seven travelers from the two families, including the three children.
 - Each trip day has its own color, shared by the destination pins, transport routes, transport cards and the day legend on the map.
 - All 23 name labels are laid out together with spacing checks, and destination and family names are drawn above the transport routes, in both the phone overview and the zoomed-in view.
-- All 15 destinations, stations and stays and all 8 transport routes have a matching real photo, listed with its source, author and license.
+- All 20 destinations, stations and stays and all 8 transport routes have a matching real photo, listed with its source, author and license.
 - Destination details: scheduled date, Japan time, suggested length of stay, booking status, official links and Google Maps.
 - Transport route details: date, departure and arrival stations, departure time, reference travel time, boarding steps and a directions search.
 - Switching between the 8 days of the itinerary, rainy-day alternatives and a downloadable `.ics` calendar.

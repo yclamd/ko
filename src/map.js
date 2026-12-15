@@ -38,13 +38,19 @@ function renderLabel(label) {
   </g>`;
 }
 
+function renderPlace(place) {
+  const [pinX, pinY] = place.pin || [35, -34];
+  const [hitX, hitY, hitWidth, hitHeight] = place.hit || [-52, -48, 104, 100];
+  return `<g class="map-place" style="--day-color: ${dayColor(place.day)}" data-map-place="${place.id}" data-map-region="${place.region}" role="button" tabindex="0" aria-label="景點：${place.name}，第${place.day}天" transform="translate(${place.x} ${place.y})"><rect x="${hitX}" y="${hitY}" width="${hitWidth}" height="${hitHeight}" rx="12" class="painted-place-hit"/><circle class="place-halo" cx="0" cy="-5" r="48"/><g class="day-pin" aria-hidden="true"><circle cx="${pinX}" cy="${pinY}" r="12" fill="${dayColor(place.day)}" stroke="#fffae9" stroke-width="3"/><text x="${pinX}" y="${pinY + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="white">${place.day}</text></g></g>`;
+}
+
 export function renderMap() {
   const labels = layoutMapLabels(places, families);
   return `<svg class="illustration painted-map" viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="京都大阪日式插畫地圖，含兩家共七位旅伴、景點與交通">
   <defs>${art}${extraArt}</defs>
   ${renderMapArt()}
   <g class="map-routes-layer">${routes.map((route) => `<g class="map-route" style="--day-color: ${dayColor(route.day)}" data-map-route="${route.id}" role="button" tabindex="0" aria-label="交通：${route.from}到${route.to}，${route.duration}"><path d="${route.path}" class="route-hit"/><path d="${route.path}" class="route-paper"/><path d="${route.path}" class="route-visible"/></g>`).join("")}</g>
-  <g class="map-markers-layer">${places.map((place) => `<g class="map-place" style="--day-color: ${dayColor(place.day)}" data-map-place="${place.id}" data-map-region="${place.region}" role="button" tabindex="0" aria-label="景點：${place.name}，第${place.day}天" transform="translate(${place.x} ${place.y})"><rect x="-52" y="-48" width="104" height="100" rx="12" class="painted-place-hit"/><circle class="place-halo" cx="0" cy="-5" r="48"/><g class="day-pin" aria-hidden="true"><circle cx="35" cy="-34" r="12" fill="${dayColor(place.day)}" stroke="#fffae9" stroke-width="3"/><text x="35" y="-30" text-anchor="middle" font-size="10" font-weight="700" fill="white">${place.day}</text></g></g>`).join("")}</g>
+  <g class="map-markers-layer">${places.map((place) => renderPlace(place)).join("")}</g>
   <g class="map-families-layer">${families.map((family) => `<g class="map-family" data-map-family="${family.id}" role="button" tabindex="0" aria-label="旅伴：${family.name}，${family.members.length}人，${family.children.map((child) => `${child.name}是${child.ageLabel}${child.gender}`).join("，")}，查看旅伴資訊" transform="translate(${family.portrait.x} ${family.portrait.y})"><rect class="family-portrait-hit" x="${-family.portrait.width / 2}" y="${-family.portrait.height / 2}" width="${family.portrait.width}" height="${family.portrait.height}" rx="13"/></g>`).join("")}</g>
   <g class="map-labels-layer">${labels.map(renderLabel).join("")}</g>
   </svg>`;

@@ -298,13 +298,10 @@ const COUNTRYSIDE =
   "M-5 -5H628C632 100 622 200 628 260C632 300 626 340 630 372C700 378 780 366 840 374C870 378 890 370 905 372V524H575V476C540 470 490 482 446 474C452 420 440 360 448 300C380 306 320 294 250 300C180 306 100 294 -5 302Z";
 const MEADOW =
   "M575 705V537C592 521 627 516 659 521C711 528 753 516 809 519C851 521 877 515 905 509V705Z";
-const PARK_RECTS = [
-  [648, 72, 68, 40, 8],
-  [338, 404, 124, 120, 26],
-];
+const PARK_RECTS = [[444, 404, 118, 104, 26]];
 const RIVERS = [
   [
-    "M640 396C590 402 540 400 500 396C470 393 440 392 410 400C370 410 330 432 290 446C250 460 210 462 170 456C130 450 90 444 36 442",
+    "M640 396C600 384 560 378 520 378C480 378 450 386 420 396C370 410 330 432 290 446C250 460 210 462 170 456C130 450 90 444 36 442",
     20,
   ],
   [
@@ -322,10 +319,9 @@ const ROADS = [
   "M628 120H846",
   "M628 242H860",
   "M256 304V686",
-  "M150 480H336",
-  "M464 480H570",
+  "M150 480H300",
   "M180 600H570",
-  "M512 484V686",
+  "M512 512V686",
 ];
 const ROAD_LANE = 9;
 const HILLS = [
@@ -365,7 +361,7 @@ const CLOUDS = [
   [718, 46, 100],
   [470, 140, 80],
   [500, 296, 80],
-  [530, 418, 80],
+  [720, 448, 80],
   [836, 412, 62],
 ];
 
@@ -554,6 +550,82 @@ const ground = (rx = 46, plaza = false) =>
   `<ellipse cy="${GROUND_Y}" rx="${rx}" ry="${GROUND_RY}" fill="${plaza ? "#ebdfc2" : "#dbe8bf"}" stroke="${plaza ? "#d9c9a4" : "#c2d69f"}"/>`;
 
 const landmarks = {
+  kinkakuji() {
+    const gold = ["#ecc04e", "#c9992f", "#f6d97e"];
+    const roof = (y, half, rise) =>
+      `<path d="M${-half} ${y}Q0 ${y + 2.5} ${half} ${y}L${half - 5} ${y - rise}H${-half + 5}Z" fill="#4d3f33"/><path d="M${-half} ${y}Q0 ${y + 2.5} ${half} ${y}" fill="none" stroke="#d8b45a" stroke-width="0.9"/>`;
+    return (
+      `<path d="M-40 18C-30 4 -16 -4 0 -4C16 -4 30 4 40 18Z" fill="#a8c98c" stroke="#86ad6c"/>` +
+      `<ellipse cy="22" rx="40" ry="11" fill="${WATER}" stroke="${WATER_EDGE}"/>` +
+      `<path d="M-9 17h18l-3 10h-12z" fill="#f6d97e" opacity="0.55" stroke="none"/><path d="M-30 25q4 -2 8 0M18 27q4 -2 8 0" fill="none" stroke="#d3edf3" stroke-width="1"/>` +
+      pine(-32, 12, 0.75) +
+      pine(31, 14, 0.7) +
+      box(-14, 16, 28, 9, 8, ["#f2e7cf", "#d6c3a0", "#f6eedd"]) +
+      `<path d="M-10 8v8M-5 8v8M0 8v8M5 8v8M10 8v8" stroke="#a48160" stroke-width="0.8"/>` +
+      roof(8, 19, 5) +
+      box(-12, 3, 24, 8, 7, gold) +
+      `<path d="M-8 -4v6M-4 -4v6M4 -4v6M8 -4v6" stroke="#b8862a" stroke-width="0.7"/>` +
+      roof(-5, 17, 5) +
+      box(-8, -10, 16, 7, 6, gold) +
+      `<path d="M-12 -17Q0 -15 12 -17L0 -26Z" fill="#4d3f33"/><path d="M0 -26v-2" stroke="#c9992f" stroke-width="1.4"/><path d="M-3 -29q3 -4 6 0q-3 1 -6 0z" fill="#ecc04e" stroke="#b8862a" stroke-width="0.6"/>`
+    );
+  },
+  shinsaibashi() {
+    return (
+      `<path d="M-24 30L-9 -14H9L24 30Z" fill="#efe4cf" stroke="#d9c9a4"/>` +
+      `<path d="M-28 28L-11 -12V-21L-28 4Z" fill="#f2c9a5"/><path d="M28 28L11 -12V-21L28 4Z" fill="#cfe0ea"/>` +
+      `<path d="M-25 22l11 -26M-21 25l9 -21M25 22l-11 -26M21 25l-9 -21" stroke="#fffaf0" stroke-width="1.2"/>` +
+      `<path d="M-28 4L-11 -21Q0 -26 11 -21L28 4Q0 -6 -28 4Z" fill="#e6f1f3" stroke="#b9cdd3"/><path d="M-22 -4Q0 -12 22 -4M-16 -13Q0 -19 16 -13" fill="none" stroke="#b9cdd3" stroke-width="0.8"/>` +
+      `<path d="M-24 30V8M24 30V8" stroke="#8f9aa0" stroke-width="2.2"/>` +
+      `<rect x="-25" y="-2" width="50" height="11" rx="2" fill="${SHU}" stroke="#b8452f"/><text y="6.2" text-anchor="middle" class="map-art-sign">心斎橋筋</text>` +
+      lantern(-16, 15, "#f6c443") +
+      lantern(16, 15, "#f6c443") +
+      `<circle cx="-4" cy="22" r="2.2" fill="#f19fb6" stroke="none"/><circle cx="5" cy="19" r="2" fill="#7cc0d8" stroke="none"/>`
+    );
+  },
+  denden() {
+    return (
+      ground(34, true) +
+      box(-32, 28, 16, 30, 7, ["#f3d9b0", "#d6b98a", "#f8e6c6"]) +
+      box(-15, 28, 16, 44, 7, ["#d9e3ee", "#b3c3d4", "#eef3f8"]) +
+      box(2, 28, 15, 36, 7, ["#f2c6cf", "#d6a3ae", "#f8dde2"]) +
+      box(18, 28, 13, 24, 6, ["#cfe6d2", "#a8cbae", "#e4f2e6"]) +
+      panes(-12, -10, 2, 5, 3.5, 3, 6, 7, "#9cc1d6") +
+      panes(5, 0, 2, 3, 3.5, 3, 6, 7, "#fff4d6") +
+      `<rect x="-29" y="2" width="5" height="20" rx="1.5" fill="#f6c443"/><path d="M-26.5 5v3M-26.5 10v3M-26.5 15v3" stroke="${SHU}" stroke-width="1.6"/>` +
+      `<rect x="13" y="-5" width="4.5" height="22" rx="1.5" fill="#7cc0d8"/><path d="M15.25 -2v3M15.25 4v3M15.25 10v3" stroke="#fffaf0" stroke-width="1.4"/>` +
+      `<rect x="-13" y="-14" width="12" height="7" rx="1.5" fill="${AI}"/><path d="M-11 -11.5h7M-11 -9.5h4" stroke="#7cd3f0" stroke-width="0.9"/>` +
+      `<path d="M-6 -24l-4 7h4l-3 6l7 -8h-4l3 -5z" fill="#f6c443" stroke="#c8962a" stroke-width="0.6"/>` +
+      at(
+        25,
+        25,
+        `<rect x="-3.5" y="-10" width="7" height="6" rx="1.5" fill="#dfe6e9"/><rect x="-4.5" y="-4" width="9" height="7" rx="1.5" fill="#c9d2d6"/><circle cx="-1.5" cy="-7" r="0.9" fill="#333" stroke="none"/><circle cx="1.5" cy="-7" r="0.9" fill="#333" stroke="none"/><path d="M0 -10v-2.5" stroke="${LINE}"/><circle cy="-13" r="1" fill="${SHU}"/>`,
+      )
+    );
+  },
+  zoo() {
+    return (
+      `<ellipse cy="22" rx="42" ry="12" fill="#cfe3a6" stroke="#b2cf86"/>` +
+      tree(-34, 12, 7, 2) +
+      tree(34, 0, 6, 0) +
+      `<path d="M-15 12v10M-11 13v9M-6 13v9M-3 12v10" stroke="#c99a45" stroke-width="2"/><ellipse cx="-9" cy="9" rx="9" ry="5.5" fill="#f2c35a"/><path d="M-3 7L4 -24L8 -23L2 9Z" fill="#f2c35a"/><ellipse cx="7" cy="-26" rx="5" ry="3.2" fill="#f2c35a"/><path d="M5 -29v-3M8 -29v-3" stroke="#a5743e" stroke-width="1.2"/><g fill="#c98a3c" stroke="none"><circle cx="-12" cy="8" r="1.4"/><circle cx="-7" cy="10" r="1.3"/><circle cx="-4" cy="6" r="1.2"/><circle cx="2" cy="-6" r="1.1"/><circle cx="4" cy="-15" r="1.1"/></g><circle cx="8.5" cy="-26.5" r="0.8" fill="#333" stroke="none"/>` +
+      `<path d="M12 19v6M16 20v5M21 20v5M25 19v6" stroke="#8d989e" stroke-width="3"/><ellipse cx="18" cy="15" rx="10" ry="7" fill="#aab4ba"/><circle cx="28" cy="11" r="6" fill="#aab4ba"/><ellipse cx="25" cy="11" rx="3.5" ry="4.5" fill="#c3cbd0"/><path d="M33 13q3 5 0 9q-2 1 -2 -1" fill="none" stroke="#aab4ba" stroke-width="2.6"/><circle cx="30" cy="9.5" r="0.8" fill="#333" stroke="none"/>` +
+      `<path d="M-30 31h60" stroke="#b08a5a" stroke-width="1.3"/><path d="M-26 27v6M-18 28v6M-10 28v6M-2 28v6M6 28v6M14 28v6M22 27v6" stroke="#b08a5a" stroke-width="1.1"/>`
+    );
+  },
+  harukas() {
+    const glass = ["#b9d3e3", "#8fb0c6", "#e4eff5"];
+    return (
+      `<ellipse cy="28" rx="26" ry="9" fill="#ebdfc2" stroke="#d9c9a4"/>` +
+      box(-14, 28, 26, 38, 10, glass) +
+      box(-11, -10, 22, 34, 9, glass) +
+      box(-8, -44, 18, 32, 8, glass) +
+      `<path d="M-14 0h26M-14 10h26M-14 19h26M-11 -20h22M-11 -30h22M-8 -54h18M-8 -64h18" stroke="#d6e6ef" stroke-width="0.8"/><path d="M-1 -8v36M0 -42v32M1 -74v30" stroke="#d6e6ef" stroke-width="0.8"/>` +
+      `<rect x="-8" y="-76" width="18" height="5" fill="#f3e3b0"/><path d="M-6 -79h14M-4 -79v-5h10v5" fill="none" stroke="#8a97a0" stroke-width="1"/>` +
+      tree(-20, 30, 5, 1) +
+      tree(22, 31, 5, 2)
+    );
+  },
   arashiyama() {
     const rand = random(5);
     let bamboo = "";
@@ -756,8 +828,7 @@ const landmarks = {
       `<path d="M-30 12v13M-27 12v13M-24 12v13M-21 12v13M-18 12v13M-15 12v13M-12 12v13M-9 12v13M-6 12v13" stroke="#8a5a3c"/><rect x="-29" y="7.5" width="22" height="3" rx="1" fill="#fff6e4" stroke-width="0.6"/>` +
       `<rect x="2" y="10" width="12" height="16" fill="#3d3431"/><path d="M1 10h14v7H1z" fill="${AI}"/><path d="M5.7 10v7M10.3 10v7" stroke="#e9eef5" stroke-width="0.8"/><circle cx="8" cy="13" r="1.6" fill="#f3f0e6" stroke="none"/>` +
       lantern(19, 13) +
-      azalea(-40, 26) +
-      tree(42, 30, 6, 0)
+      azalea(-40, 26)
     );
   },
   eslead() {
@@ -818,13 +889,7 @@ const farmhouse = (x, y) =>
   );
 
 const TREES = [
-  [658, 84, 6, 0],
-  [676, 102, 6, 2],
-  [704, 86, 6, 1],
   [636, 152, 5, 0],
-  [456, 448, 7, 1],
-  [344, 500, 6, 2],
-  [454, 506, 6, 0],
   [466, 320, 6, 1],
   [518, 170, 5, 0],
   [250, 228, 6, 0],
@@ -833,32 +898,26 @@ const TREES = [
   [64, 236, 6, 2],
   [370, 262, 5, 0],
   [28, 140, 6, 1],
-  [530, 520, 5, 1],
-  [476, 642, 5, 2],
-  [560, 664, 5, 0],
+  [560, 562, 5, 1],
   [884, 478, 6, 1],
-  [592, 468, 5, 2],
+  [656, 476, 5, 2],
   [176, 290, 5, 1],
-  [318, 292, 5, 2],
   [614, 206, 5, 0],
 ];
 const AZALEAS = [
-  [348, 486],
   [180, 226],
   [420, 280],
   [642, 500],
   [848, 504],
-  [490, 560],
 ];
 const FARMHOUSES = [
   [476, 106],
   [458, 232],
-  [590, 440],
   [384, 136],
   [392, 206],
   [130, 240],
   [210, 275],
-  [612, 500],
+  [680, 488],
   [868, 496],
 ];
 
@@ -869,6 +928,11 @@ const scenery = [
 ].join("");
 
 const GROUNDS = {
+  kinkakuji: [-42, -6, 40, 33],
+  shinsaibashi: [-28, -8, 28, 30],
+  denden: 34,
+  zoo: [-42, 8, 42, 34],
+  harukas: [-26, 18, 28, 37],
   arashiyama: [-67, -44, 58, 30],
   gion: 50,
   kiyomizu: [-56, -32, 58, 34],
@@ -891,7 +955,7 @@ const DECOR = {
   shinkansen: [491, 232, 561, 247],
   dangoSticker: [856, 114, 884, 142],
   softServeSticker: [486, 56, 514, 84],
-  kushikatsuSticker: [526, 626, 554, 654],
+  kushikatsuSticker: [322, 618, 350, 646],
   titleCard: [44, 70, 301, 216],
   manekiNeko: [306, 90, 345, 149],
   compass: [848, 14, 884, 60],
@@ -973,8 +1037,8 @@ const extras = [
     `<path d="M-4.5 0L0 10L4.5 0Z" fill="#e3b26e"/><path d="M-6 0C-8 -4 -3 -5 -2 -6C-4 -10 3 -12 3 -8C7 -7 6 -2 6 0Z" fill="#9cc56f"/>`,
   ),
   sticker(
-    540,
-    640,
+    336,
+    632,
     `<path d="M-7 10L4 -10M-1 11L9 -8" stroke="#a07a52" stroke-width="1.3"/><g fill="#e9b45c" stroke="#b9853a" stroke-width="0.8"><ellipse cx="-3.5" cy="3" rx="3.4" ry="2.6" transform="rotate(-60 -3.5 3)"/><ellipse cx="0" cy="-3" rx="3.4" ry="2.6" transform="rotate(-60 0 -3)"/><ellipse cx="3.5" cy="5" rx="3.4" ry="2.6" transform="rotate(-60 3.5 5)"/><ellipse cx="6.5" cy="-1" rx="3.4" ry="2.6" transform="rotate(-60 6.5 -1)"/></g>`,
   ),
   `<rect x="450" y="196" width="144" height="22" rx="11" fill="#fffaf0" stroke="${AI}"/><text x="522" y="211" text-anchor="middle" class="map-art-distance">京都 ↔ 大阪 約 40 公里</text>`,

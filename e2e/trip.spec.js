@@ -244,7 +244,7 @@ test("all rendered map names are legible, do not overlap and sit above the route
     });
     expect(problems).toEqual([]);
   };
-  await expect(page.locator(".map-label")).toHaveCount(23);
+  await expect(page.locator(".map-label")).toHaveCount(28);
   await checkLabels();
   if (testInfo.project.name === "mobile") {
     await page.locator("#map-zoom").click();
