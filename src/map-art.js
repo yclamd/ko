@@ -120,22 +120,30 @@ function cityBlocks() {
         );
       }
   };
-  grid(470, 880, 38, 346, 26, 18, 5);
-  grid(108, 466, 136, 650, 28, 20, 5);
+  grid(628, 880, 40, 372, 26, 18, 5);
+  grid(140, 440, 150, 640, 28, 20, 5);
   return `<g fill="#ede1c5" stroke="#e1d1ae" stroke-width="0.8">${cells.join("")}</g>`;
 }
 
-const parks = `<g fill="${PARK}" stroke="${PARK_EDGE}"><rect x="546" y="44" width="68" height="46" rx="8"/><rect x="390" y="314" width="130" height="118" rx="26"/><rect x="396" y="560" width="64" height="48" rx="12"/><path d="M446 705V472C470 448 520 442 566 448C640 458 700 442 780 446C840 449 878 440 905 432V705Z"/></g>`;
+const parks = `<path d="M210 96L440 62H628V380L600 446H446L440 150H210Z" fill="#e4edcb" stroke="none"/><g fill="${PARK}" stroke="${PARK_EDGE}"><rect x="648" y="72" width="68" height="40" rx="8"/><rect x="298" y="282" width="124" height="120" rx="26"/><rect x="408" y="548" width="50" height="46" rx="12"/><path d="M446 705V472C470 448 520 442 566 448C640 458 700 442 780 446C840 449 878 440 905 432V705Z"/></g>`;
 
 function paddies() {
+  const rand = random(23);
   let fields = "";
   let rows = "";
-  for (let x = 530; x < 890; x += 38) {
-    fields += `<rect x="${x}" y="398" width="34" height="17" rx="2"/><rect x="${x + 5}" y="419" width="30" height="15" rx="2"/>`;
-    for (let y = 402; y < 414; y += 4) rows += `M${x + 3} ${y}h28`;
-    for (let y = 423; y < 432; y += 4) rows += `M${x + 8} ${y}h24`;
+  const field = (x, y, w, h) => {
+    fields += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/>`;
+    for (let row = y + 4; row < y + h - 2; row += 4)
+      rows += `M${x + 3} ${row}h${w - 6}`;
+  };
+  for (let y = 72; y < 436; y += 23)
+    for (let x = 446; x < 616; x += 37) if (rand() > 0.22) field(x, y, 33, 18);
+  for (let x = 214; x < 430; x += 37) field(x, 114, 33, 16);
+  for (let x = 644; x < 890; x += 38) {
+    field(x, 398, 34, 17);
+    field(x + 5, 419, 30, 15);
   }
-  return `<g fill="#e1edc6" stroke="#c4d79d" stroke-width="0.8">${fields}</g><path d="${rows}" stroke="#b5cf8c" stroke-width="0.7" stroke-dasharray="2 2"/>`;
+  return `<g fill="#dbe9bd" stroke="#c4d79d" stroke-width="0.8">${fields}</g><path d="${rows}" stroke="#b5cf8c" stroke-width="0.7" stroke-dasharray="2 2"/>`;
 }
 
 function river(d, width) {
@@ -144,34 +152,34 @@ function river(d, width) {
 
 const rivers = [
   river(
-    "M905 352C860 360 820 378 760 376C700 374 660 382 610 376C560 370 530 352 500 326C470 300 440 284 400 274C350 262 310 252 260 242C210 232 160 228 110 232C85 234 66 234 46 233",
+    "M640 396C600 392 570 375 540 352C510 328 488 300 460 284C430 268 400 256 360 250C320 244 290 243 250 241C200 238 150 235 110 235C80 235 60 236 36 236",
     20,
   ),
   river(
-    "M694 -4C690 60 686 120 682 170C678 215 660 250 652 300C648 330 640 352 632 374",
+    "M736 -4C738 50 744 100 754 140C762 175 766 210 766 250C766 290 760 320 742 345C722 370 690 390 640 396",
     9,
   ),
   river(
-    "M352 -4C360 40 372 80 392 120C410 156 440 190 466 222C488 250 494 290 506 330",
+    "M520 -4C516 50 520 110 540 160C560 210 588 262 608 310C620 340 628 372 640 396",
     11,
   ),
 ].join("");
 
-const roads = `<g fill="none" stroke="#fffaf0" stroke-width="3.6"><path d="M598 40V344M536 40V344M470 96H838M470 205H846"/><path d="M352 150C342 228 300 250 292 320L286 650M110 380H520M120 470H440"/></g>`;
+const roads = `<g fill="none" stroke="#fffaf0" stroke-width="3.6"><path d="M700 40V372M664 40V372M628 104H846M628 242H860"/><path d="M330 150C324 230 296 262 290 330L282 640M140 392H440M140 470H440"/></g>`;
 
 const coast =
-  "M-5 92C30 96 58 108 62 140C66 175 48 200 46 232C44 262 40 290 50 330C58 370 70 400 100 425C140 455 175 480 186 520C196 560 190 600 206 640C214 668 226 690 232 705H-5Z";
+  "M-5 205C20 208 40 220 46 245C52 270 62 300 62 330C62 380 58 420 60 460C62 500 76 528 112 546C150 562 170 582 174 612C178 642 182 672 188 705H-5Z";
 
-const bay = `<path d="${coast}" fill="none" stroke="#f1e4c3" stroke-width="10"/><path d="${coast}" fill="url(#art-seigaiha)" stroke="${WATER_EDGE}" stroke-width="1.6"/><path d="M150 548L196 532" stroke="#7d8a8f" stroke-width="7"/><path d="M150 548L196 532" stroke="#e3e8e9" stroke-width="4.6"/>`;
+const bay = `<path d="${coast}" fill="none" stroke="#f1e4c3" stroke-width="10"/><path d="${coast}" fill="url(#art-seigaiha)" stroke="${WATER_EDGE}" stroke-width="1.6"/><path d="M140 622L176 619" stroke="#7d8a8f" stroke-width="7"/><path d="M140 622L176 619" stroke="#e3e8e9" stroke-width="4.6"/>`;
 
-const hills = `<path d="M330 40C340 22 356 10 378 12C398 14 406 28 420 26C438 22 448 6 472 6C496 6 508 26 526 24C546 22 556 8 580 8C604 8 612 24 632 22C652 20 664 4 690 4C716 4 726 22 746 20C768 18 780 6 804 6C830 6 840 22 860 20C880 18 890 10 905 10V52H330Z" fill="#d2e3b4" stroke="#b2cd92"/><path d="M300 52C316 36 334 28 356 30C378 32 388 42 404 40C424 38 434 24 458 24C482 24 492 40 512 38C532 36 544 24 566 24C590 24 600 40 620 38C640 36 652 22 676 22C700 22 712 38 732 36C752 34 764 24 786 24C810 24 822 38 842 36C862 34 876 26 905 26V62C860 64 800 56 740 60C680 64 620 56 560 60C500 64 440 56 380 60C350 62 320 58 300 54Z" fill="#bcd69c" stroke="#9fc07f"/><path d="M905 28V364C884 356 870 334 874 310C878 286 858 272 862 248C866 224 848 212 854 188C860 162 842 150 848 126C854 102 838 88 848 66C855 48 874 36 905 28Z" fill="#b8d498" stroke="#98bb79"/><path d="M360 44q8 -6 16 -2M520 32q9 -6 18 -2M700 30q9 -6 18 -2M840 30q8 -5 16 -2M872 120q-6 8 -2 16M866 230q-6 8 -2 16" fill="none" stroke="#8fb373" stroke-width="1.2"/>`;
+const hills = `<path d="M214 96C224 70 244 52 268 54C292 56 300 74 316 72C336 70 346 44 372 44C398 44 410 66 430 64C452 62 462 40 488 40C512 40 524 58 540 60V118H214Z" fill="#d2e3b4" stroke="#b2cd92"/><path d="M210 116C226 98 246 90 268 92C290 94 300 106 318 104C340 102 350 86 374 86C398 86 410 102 430 100C452 98 464 84 488 84C510 84 524 98 542 100V130C500 134 460 128 420 132C380 136 340 128 300 132C260 136 230 130 210 126Z" fill="#bcd69c" stroke="#9fc07f"/><path d="M520 40C534 22 552 10 576 10C600 10 610 26 630 24C650 22 662 6 688 6C714 6 724 24 744 22C766 20 778 8 802 8C828 8 838 24 858 22C878 20 890 12 905 12V54H520Z" fill="#d2e3b4" stroke="#b2cd92"/><path d="M508 56C524 40 542 32 564 34C586 36 596 46 612 44C632 42 642 28 666 28C690 28 700 44 720 42C740 40 752 28 774 28C798 28 810 42 830 40C850 38 866 30 905 30V64C860 66 800 58 740 62C680 66 620 58 560 62C540 63 522 60 508 58Z" fill="#bcd69c" stroke="#9fc07f"/><path d="M905 28V400C884 392 870 370 874 346C878 322 858 308 862 284C866 260 848 248 854 224C860 198 842 186 848 162C854 138 838 124 848 102C855 84 874 36 905 28Z" fill="#b8d498" stroke="#98bb79"/><path d="M446 198C452 176 470 160 490 162C506 164 512 176 520 178V200H446Z" fill="#bcd69c" stroke="#9fc07f"/><path d="M548 442C556 420 574 406 594 408C612 410 620 420 632 418V444H548Z" fill="#bcd69c" stroke="#9fc07f"/><path d="M262 104q8 -6 16 -2M400 94q9 -6 18 -2M600 40q9 -6 18 -2M780 38q8 -5 16 -2M876 150q-6 8 -2 16M868 270q-6 8 -2 16M470 182q6 -4 12 -1M582 424q6 -4 12 -1" fill="none" stroke="#8fb373" stroke-width="1.2"/>`;
 
 const clouds = [
-  goldCloud(252, 98, 88),
-  goldCloud(372, 50, 74),
+  goldCloud(300, 22, 96),
   goldCloud(718, 46, 100),
-  goldCloud(836, 292, 64),
-  goldCloud(118, 432, 72),
+  goldCloud(420, 236, 90),
+  goldCloud(470, 395, 86),
+  goldCloud(836, 412, 62),
 ].join("");
 
 const torii = (x, y, scale) =>
@@ -223,8 +231,8 @@ const landmarks = {
       bamboo +
       leaves +
       at(
-        -46,
-        6,
+        -58,
+        2,
         `<path d="M-9 0H9L6 4H-6Z" fill="#a8774f"/><path d="M-2 0V-5" stroke="${LINE}"/><circle cx="-2" cy="-7" r="2.2" fill="${SKIN}"/><path d="M-5.5 -8L-2 -10.8L1.5 -8Z" fill="#e2c98f"/><path d="M2 -2L10 4" stroke="#8b6b4d"/>`,
       )
     );
@@ -462,25 +470,33 @@ function landmark(place) {
   );
 }
 
+const farmhouse = (x, y) =>
+  at(
+    x,
+    y,
+    box(-8, 6, 14, 8, 8, ["#f3e7cf", "#d8c7a6", "#f3e7cf"]) +
+      `<path d="M-10 -1H7L12.5 -5.5H-4.5Z" fill="#6f6255"/>`,
+  );
+
 const scenery = [
-  [400, 334, 7, 0],
-  [508, 334, 7, 1],
-  [398, 420, 7, 2],
-  [512, 420, 7, 0],
-  [556, 58, 6, 0],
-  [576, 82, 6, 2],
-  [600, 60, 6, 1],
-  [406, 574, 6, 1],
-  [450, 576, 6, 0],
-  [428, 602, 6, 2],
-  [672, 62, 5, 0],
-  [698, 112, 5, 2],
-  [668, 142, 5, 1],
-  [800, 394, 6, 1],
-  [702, 394, 6, 0],
+  [306, 300, 7, 0],
+  [414, 300, 7, 1],
+  [306, 392, 7, 2],
+  [414, 392, 7, 0],
+  [658, 84, 6, 0],
+  [676, 102, 6, 2],
+  [704, 86, 6, 1],
+  [416, 560, 6, 1],
+  [450, 562, 6, 0],
+  [432, 586, 6, 2],
+  [726, 70, 5, 0],
   [590, 392, 6, 2],
-  [180, 250, 5, 1],
-  [204, 222, 5, 2],
+  [300, 262, 5, 1],
+  [468, 132, 6, 0],
+  [604, 160, 6, 2],
+  [470, 424, 6, 1],
+  [222, 140, 5, 1],
+  [420, 140, 5, 2],
   [476, 474, 9, 0],
   [893, 468, 8, 2],
   [888, 590, 9, 1],
@@ -489,57 +505,63 @@ const scenery = [
   .map(([x, y, size, tone]) => tree(x, y, size, tone))
   .concat(
     [
-      [396, 404],
-      [514, 404],
+      [302, 376],
+      [418, 376],
       [880, 540],
       [482, 548],
       [612, 588],
       [652, 470],
     ].map(([x, y]) => azalea(x, y)),
-    [pine(404, 388), pine(506, 388, 0.9)],
+    [
+      [476, 106],
+      [604, 128],
+      [612, 238],
+      [460, 318],
+    ].map(([x, y]) => farmhouse(x, y)),
   )
   .join("");
 
 const extras = [
   at(
-    523,
-    159,
+    612,
+    200,
     `<path d="M-30 -5H20C28 -5 34 -1 36 5H-30Z" fill="#fffdf6"/><path d="M-30 1.5H35.2" stroke="#2c6cb5" stroke-width="1.8"/><g fill="#6d8ba3" stroke="none"><rect x="-26" y="-3.4" width="5" height="2.6" rx="1"/><rect x="-18" y="-3.4" width="5" height="2.6" rx="1"/><rect x="-10" y="-3.4" width="5" height="2.6" rx="1"/><rect x="-2" y="-3.4" width="5" height="2.6" rx="1"/><rect x="6" y="-3.4" width="5" height="2.6" rx="1"/></g>`,
     1,
   ),
   at(
-    30,
-    178,
+    24,
+    392,
     `<path d="M-10 6H10L7 10H-7Z" fill="#b07d55"/><path d="M0 6V-14" stroke="${LINE}"/><path d="M1 -13L11 4H1Z" fill="#fffaf0"/><path d="M-1 -10L-9 4H-1Z" fill="#f6c9b8"/>`,
   ),
   at(
-    30,
-    414,
+    28,
+    520,
     `<path d="M-14 2H14L10 8H-10Z" fill="#fffaf0"/><path d="M-8 2V-5H6V2Z" fill="${SHU}"/><path d="M-6 -3h3v2h-3zM0 -3h3v2h-3z" fill="#bfe0ea" stroke="none"/><path d="M-1 -5V-11"/><path d="M-1 -11L5 -9L-1 -7Z" fill="#f6c443"/><path d="M-16 12q4 -2 8 0t8 0t8 0t8 0" fill="none" stroke="#fff"/>`,
   ),
   at(
-    40,
-    505,
+    36,
+    566,
     `<g transform="rotate(-24)"><path d="M-12 -1.5H10Q14 -1.5 14 0T10 1.5H-12Z" fill="#fff"/><path d="M-2 -1.5L5 -9H7.5L4 -1.5M-2 1.5L5 9H7.5L4 1.5M-12 -1.5L-14.5 -6H-11L-8 -1.5" fill="#fff"/></g>`,
   ),
   at(
-    74,
-    668,
+    32,
+    300,
     `<path d="M-30 0C-24 -8 -6 -10 12 -7C20 -6 26 -3 30 -8L34 -14L33 0L36 10L28 4C22 8 4 10 -12 8C-22 7 -30 5 -30 0Z" fill="#5f7f9a"/><path d="M-26 2C-14 6 6 6 24 2" fill="none" stroke="#dbe9ef" stroke-width="1.2"/><g fill="#e9f3f7" stroke="none"><circle cx="-12" cy="-3" r="1.1"/><circle cx="-6" cy="-5" r="1.1"/><circle cx="0" cy="-3" r="1.1"/><circle cx="6" cy="-5" r="1.1"/><circle cx="12" cy="-3" r="1.1"/><circle cx="-3" cy="-7" r="1"/><circle cx="9" cy="-7" r="1"/></g><circle cx="-23" cy="-1.5" r="1.3" fill="#1f2a33" stroke="none"/><path d="M-29 2q3 2 6 1" fill="none"/>`,
+    0.68,
   ),
   sticker(
-    838,
+    870,
     128,
     `<path d="M-8 9L8 -9" stroke="#a07a52" stroke-width="1.6"/><circle cx="-4.5" cy="5" r="4" fill="#9cc77d"/><circle r="4" fill="#fbf6ec"/><circle cx="4.5" cy="-5" r="4" fill="#f4a9b8"/>`,
   ),
   sticker(
-    508,
-    96,
+    500,
+    70,
     `<path d="M-4.5 0L0 10L4.5 0Z" fill="#e3b26e"/><path d="M-6 0C-8 -4 -3 -5 -2 -6C-4 -10 3 -12 3 -8C7 -7 6 -2 6 0Z" fill="#9cc56f"/>`,
   ),
   sticker(
-    446,
-    510,
+    430,
+    520,
     `<path d="M-7 10L4 -10M-1 11L9 -8" stroke="#a07a52" stroke-width="1.3"/><g fill="#e9b45c" stroke="#b9853a" stroke-width="0.8"><ellipse cx="-3.5" cy="3" rx="3.4" ry="2.6" transform="rotate(-60 -3.5 3)"/><ellipse cx="0" cy="-3" rx="3.4" ry="2.6" transform="rotate(-60 0 -3)"/><ellipse cx="3.5" cy="5" rx="3.4" ry="2.6" transform="rotate(-60 3.5 5)"/><ellipse cx="6.5" cy="-1" rx="3.4" ry="2.6" transform="rotate(-60 6.5 -1)"/></g>`,
   ),
   at(
@@ -547,6 +569,7 @@ const extras = [
     66,
     `<path d="M9 2Q16 -4 13 -12" stroke="${LINE}" stroke-width="7" fill="none"/><path d="M9 2Q16 -4 13 -12" stroke="#fffaf2" stroke-width="5" fill="none"/><ellipse cy="10" rx="11" ry="12" fill="#fffaf2"/><path d="M-9 -12L-7 -20L-2 -15M9 -12L7 -20L2 -15" fill="#fffaf2"/><circle cy="-6" r="10" fill="#fffaf2"/><circle cx="5" cy="-11" r="2.6" fill="#f0a35a" stroke="none"/><path d="M-5.5 -6q2 -2 4 0M1.5 -6q2 -2 4 0" fill="none"/><path d="M-1.5 -2.5q1.5 1.2 3 0" fill="none" stroke="#c0675a"/><path d="M-8 1H8" stroke="${SHU}" stroke-width="2.6"/><circle cy="4" r="2.4" fill="#e9c14f"/>`,
   ),
+  `<rect x="392" y="256" width="144" height="22" rx="11" fill="#fffaf0" stroke="${AI}"/><text x="464" y="271" text-anchor="middle" class="map-art-distance">京都 ↔ 大阪 約 40 公里</text>`,
 ].join("");
 
 const ADULT = { head: 19, torso: 40, legs: 38, width: 32 };
