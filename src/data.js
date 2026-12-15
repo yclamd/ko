@@ -637,7 +637,6 @@ export const routes = [
     duration: "約 75–80 分鐘",
     day: 1,
     time: "兩家各自入境後・班次待選",
-    color: "blue",
     path: "M 120 542 C 230 505 275 360 605 195",
     steps: [
       "關西機場入境、領行李後，依鐵道標示前往關西機場站；實際航廈待機票確認。",
@@ -669,7 +668,6 @@ export const routes = [
     duration: "約 11–20 分鐘",
     day: 3,
     time: "08:30 出發提案",
-    color: "green",
     path: "M 585 159 Q 510 130 458 139",
     steps: [
       "從京都站搭乘 JR 嵯峨野線，確認列車停靠嵯峨嵐山站。",
@@ -699,7 +697,6 @@ export const routes = [
     duration: "約 5 分鐘",
     day: 4,
     time: "移動日可選行程・搭乘時段待定",
-    color: "orange",
     path: "M 630 196 Q 690 220 720 250",
     steps: [
       "在京都站確認 JR 奈良線普通列車與稻荷站停靠資訊。",
@@ -728,7 +725,6 @@ export const routes = [
     duration: "約 13–15 分鐘",
     day: 4,
     time: "4/27 退房後・車次待定",
-    color: "green",
     path: "M 580 183 C 515 170 445 174 377 190",
     steps: [
       "4/27 京蘭南山退房後，帶行李前往京都站的新幹線乘車區。",
@@ -758,7 +754,6 @@ export const routes = [
     duration: "依所選班次查詢",
     day: 4,
     time: "新幹線抵達新大阪後",
-    color: "orange",
     path: "M 355 230 Q 370 380 260 500",
     status: "suggested",
     steps: [
@@ -790,7 +785,6 @@ export const routes = [
     day: 5,
     time: "依當日開園時間反推",
     family: "dodo",
-    color: "orange",
     path: "M 240 502 C 200 400 230 260 130 185",
     status: "suggested",
     steps: [
@@ -822,7 +816,6 @@ export const routes = [
     day: 5,
     time: "依預約入館時段反推",
     family: "mulan",
-    color: "blue",
     path: "M 228 520 Q 160 410 105 350",
     status: "suggested",
     steps: [
@@ -853,7 +846,6 @@ export const routes = [
     duration: "依起站與車種查詢",
     day: 8,
     time: "多多家 13:35／木須龍木蘭家 18:30 起飛",
-    color: "blue",
     path: "M 240 550 Q 185 610 115 580",
     status: "suggested",
     steps: [

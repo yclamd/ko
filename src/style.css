@@ -618,12 +618,6 @@ h2 {
   pointer-events: none;
   transition: stroke-width 0.2s;
 }
-.route-blue .route-visible {
-  stroke: #8ca5a0;
-}
-.route-orange .route-visible {
-  stroke: #bf9470;
-}
 .map-route:hover .route-visible,
 .map-route:focus-visible .route-visible,
 .map-route.is-selected .route-visible {
@@ -1094,20 +1088,12 @@ h2 {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #edf1e4;
-  color: #839878;
+  background: color-mix(in srgb, var(--day-color, #839878) 15%, #fffdf6);
+  color: var(--day-color, #839878);
 }
 .transport-icon .icon {
   width: 17px;
   height: 17px;
-}
-.transport-icon.blue {
-  background: #e9f0eb;
-  color: #7f9c98;
-}
-.transport-icon.orange {
-  background: #f6eddf;
-  color: #c09d72;
 }
 .transport-index {
   font-family: Georgia, serif;
@@ -1173,19 +1159,13 @@ h2 {
   align-items: center;
   gap: 7px;
   font-size: 10px;
-  color: #718c69;
+  color: var(--day-color, #718c69);
   letter-spacing: 0.4px;
   margin-bottom: 13px;
 }
 .route-kicker .icon {
   width: 16px;
   height: 16px;
-}
-.route-kicker.blue {
-  color: #7c9897;
-}
-.route-kicker.orange {
-  color: #b18e65;
 }
 .route-detail-body h3 {
   font-family: var(--serif);
@@ -3323,8 +3303,8 @@ dialog > small {
   stroke: transparent;
 }
 .painted-map .place-halo {
-  fill: #fffbed2b;
-  stroke: #fff9e0;
+  fill: color-mix(in srgb, var(--day-color, #fff9e0) 14%, transparent);
+  stroke: var(--day-color, #fff9e0);
   stroke-width: 2;
 }
 .painted-map .place-name {
@@ -3351,27 +3331,60 @@ dialog > small {
 }
 .painted-map .route-paper {
   fill: none;
-  stroke: #fff9e0cc;
-  stroke-width: 7;
+  stroke: #fffaf0;
+  stroke-width: 8;
   stroke-linecap: round;
+  opacity: 0.85;
   pointer-events: none;
 }
 .painted-map .route-visible {
-  stroke-width: 2.5;
-  stroke-dasharray: 4 6;
-  stroke: #768d67;
-}
-.painted-map .route-blue .route-visible {
-  stroke: #558583;
-}
-.painted-map .route-orange .route-visible {
-  stroke: #b27847;
+  stroke-width: 3;
+  stroke-dasharray: 7 6;
+  stroke: var(--day-color, #768d67);
 }
 .painted-map .map-route:hover .route-visible,
 .painted-map .map-route:focus-visible .route-visible,
 .painted-map .map-route.is-selected .route-visible {
   stroke-width: 5;
-  stroke-dasharray: 6 6;
+  stroke-dasharray: 9 6;
+}
+.map-art text {
+  stroke: none;
+}
+.map-art-heading {
+  font: 600 18px var(--serif);
+  letter-spacing: 2px;
+  fill: #2c3a33;
+}
+.map-art-sub {
+  font: 500 11px var(--sans);
+  letter-spacing: 1px;
+  fill: #566458;
+}
+.map-art-note {
+  font: 400 9.5px var(--sans);
+  fill: #7b8070;
+}
+.map-art-seal {
+  font: 700 21px var(--serif);
+  fill: #fff8ec;
+}
+.map-art-compass {
+  font: 700 11px var(--serif);
+  fill: #2f4c74;
+}
+.map-art-legend-title {
+  font: 600 10px var(--serif);
+  letter-spacing: 1px;
+  fill: #2c3a33;
+}
+.map-art-day {
+  font: 700 9px var(--sans);
+  fill: #fff;
+}
+.map-art-date {
+  font: 500 10px var(--sans);
+  fill: #4f5a52;
 }
 .painted-city-label text {
   font-family: var(--serif);

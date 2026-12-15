@@ -23,7 +23,8 @@ npm run preview
 
 ## Features
 
-- A clickable watercolor illustrated map of Kyoto and Osaka, with character portraits of all seven travelers from the two families, including the three children.
+- A clickable Japanese-style illustrated map of Kyoto and Osaka, drawn in SVG with streets, rivers, landmarks, seasonal details and all seven travelers from the two families, including the three children.
+- Each trip day has its own color, shared by the destination pins, transport routes, transport cards and the day legend on the map.
 - All 23 name labels are laid out together with spacing checks, and destination and family names are drawn above the transport routes, in both the phone overview and the zoomed-in view.
 - All 15 destinations, stations and stays and all 8 transport routes have a matching real photo, listed with its source, author and license.
 - Destination details: scheduled date, Japan time, suggested length of stay, booking status, official links and Google Maps.
@@ -42,13 +43,14 @@ Flight times use each airport's local time; Japan is one hour ahead of Taiwan. T
 | File             | Purpose                                                                               |
 | ---------------- | ------------------------------------------------------------------------------------- |
 | `src/data.js`    | Destinations, dates, transport, daily plans, rainy-day alternatives and the checklist |
-| `src/map.js`     | Illustration symbols, map background, destination coordinates and route paths         |
+| `src/map.js`     | Clickable map layers: hotspots, day pins, route lines and labels                      |
+| `src/map-art.js` | Map artwork, day colors and the day legend                                            |
 | `src/app.js`     | Map interaction, day switching, sharing, the checklist and downloads                  |
 | `src/utils.js`   | Dates, navigation links and calendar generation                                       |
 | `src/style.css`  | Visual design and responsive layout                                                   |
 | `public/images/` | Local travel photos, with sources listed in the site footer                           |
 
-The map is an illustration and is not to scale; use the navigation links for actual travel. The site tries to load Google Fonts and falls back to system fonts when they cannot be reached; photos and illustrations are served with the site. The new map is an original watercolor illustration in a hand-painted animation style, generated with the built-in image_gen tool and saved as `public/images/kansai-watercolor-v3.jpg`. The prompt for the first version is in `public/images/illustration-prompts.md`, and the actual edit prompts that added the families and adjusted the greenery are in `public/images/illustration-revisions.md`. The clickable hotspots and transport routes are overlaid separately as SVG.
+The map is an illustration and is not to scale; use the navigation links for actual travel. The site tries to load Google Fonts and falls back to system fonts when they cannot be reached; photos are served with the site. The map artwork is hand-coded SVG in `src/map-art.js`, drawn on the same 900 × 700 grid as the clickable hotspots, transport routes and labels, so the artwork and the interactive layers always line up. Landmarks are placed at the destination coordinates in `src/data.js`, and the family portraits follow each family's `portrait` position.
 
 ## Testing
 

@@ -1,0 +1,798 @@
+import { places, families, days } from "./data.js";
+
+export const dayColors = [
+  "#e2583e",
+  "#ec982c",
+  "#67a145",
+  "#23978a",
+  "#3973c0",
+  "#8a5bc0",
+  "#d6608a",
+  "#5a6c7e",
+];
+
+export const dayColor = (day) => dayColors[(day - 1) % dayColors.length];
+
+const LINE = "#5d4b3d";
+const PAPER = "#f6eedc";
+const PARK = "#d6e6b4";
+const PARK_EDGE = "#bbd396";
+const WATER = "#a3d5e2";
+const WATER_EDGE = "#73b4c9";
+const SHU = "#e2583e";
+const AI = "#2f4c74";
+const GOLD = "#f4de9e";
+const GOLD_EDGE = "#d8b663";
+const SKIN = "#f7d8bf";
+const LEAF = ["#93c26f", "#a8cf7f", "#7cb066"];
+
+const n = (value) => Math.round(value * 10) / 10;
+const at = (x, y, body, scale = 1) =>
+  `<g transform="translate(${n(x)} ${n(y)})${scale === 1 ? "" : ` scale(${scale})`}">${body}</g>`;
+
+function random(seed) {
+  let state = seed;
+  return () => (state = (state * 16807) % 2147483647) / 2147483647;
+}
+
+function box(x, y, w, h, d, [front, side, top]) {
+  const dx = n(d * 0.62);
+  const dy = n(d * -0.36);
+  return `<path d="M${x} ${y}h${w}v${-h}h${-w}z" fill="${front}"/><path d="M${n(x + w)} ${y}l${dx} ${dy}v${-h}l${-dx} ${-dy}z" fill="${side}"/><path d="M${x} ${n(y - h)}h${w}l${dx} ${dy}h${-w}z" fill="${top}"/>`;
+}
+
+function panes(x, y, cols, rows, w, h, step, rise, fill) {
+  let cells = "";
+  for (let row = 0; row < rows; row++)
+    for (let col = 0; col < cols; col++)
+      cells += `<rect x="${n(x + col * step)}" y="${n(y + row * rise)}" width="${w}" height="${h}" rx="0.6"/>`;
+  return `<g fill="${fill}" stroke="none">${cells}</g>`;
+}
+
+function tree(x, y, size = 7, tone = 0) {
+  return at(
+    x,
+    y,
+    `<path d="M0 0v${n(size * 0.9)}" stroke="#8b6b4d" stroke-width="1.8"/><circle cy="${n(-size * 0.25)}" r="${size}" fill="${LEAF[tone % 3]}" stroke="#6c9852" stroke-width="0.9"/><path d="M${n(-size * 0.5)} ${n(-size * 0.45)}q${n(size * 0.25)} ${n(-size * 0.45)} ${n(size * 0.7)} ${n(-size * 0.4)}" fill="none" stroke="#e1f0c6" stroke-width="1.2"/>`,
+  );
+}
+
+function pine(x, y, scale = 1) {
+  return at(
+    x,
+    y,
+    `<path d="M0 8V-6M0 0L-6 -6M0 -3L5 -9" stroke="#7d5c42" stroke-width="1.8" fill="none"/><ellipse cx="-7" cy="-7" rx="7" ry="3.4" fill="#5f9064" stroke="#4c7752"/><ellipse cx="6" cy="-10" rx="6.5" ry="3.2" fill="#6c9d6c" stroke="#4c7752"/><ellipse cy="-15" rx="5.5" ry="3" fill="#78a874" stroke="#4c7752"/>`,
+    scale,
+  );
+}
+
+function azalea(x, y) {
+  return at(
+    x,
+    y,
+    `<g stroke="#d9819c" stroke-width="0.7"><circle cx="-3.5" r="3.6" fill="#f3a7bd"/><circle cx="3" cy="-1" r="4" fill="#f6b9cb"/><circle cy="-4" r="3.2" fill="#f19fb6"/></g>`,
+  );
+}
+
+function lantern(x, y, color = SHU) {
+  return at(
+    x,
+    y,
+    `<path d="M0 -6v2" stroke="#3a302a"/><ellipse rx="3.2" ry="4.2" fill="${color}" stroke="#7a2e22" stroke-width="0.7"/><path d="M-2.2 -3.4h4.4M-2.2 3.4h4.4" stroke="#2f2925" stroke-width="1.4"/>`,
+  );
+}
+
+function goldCloud(x, y, w) {
+  const h = 12;
+  return `<path d="M${n(x + h / 2)} ${y + h}H${n(x + w - h / 2)}A6 6 0 0 0 ${n(x + w - h / 2)} ${y}H${n(x + w * 0.78)}A9 9 0 0 0 ${n(x + w * 0.6)} ${y}H${n(x + w * 0.5)}A10 10 0 0 0 ${n(x + w * 0.3)} ${y}H${n(x + h / 2)}A6 6 0 0 0 ${n(x + h / 2)} ${y + h}Z" fill="${GOLD}" stroke="${GOLD_EDGE}" opacity="0.9"/>`;
+}
+
+function sticker(x, y, body) {
+  return at(
+    x,
+    y,
+    `<circle r="13" fill="#fffaf0" stroke="#e5d6b6" stroke-width="1.6"/>${body}`,
+  );
+}
+
+const defs = `<defs><pattern id="art-seigaiha" width="16" height="8" patternUnits="userSpaceOnUse"><g stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.8">${[
+  [8, 4],
+  [0, 8],
+  [16, 8],
+  [8, 12],
+]
+  .map(
+    ([cx, cy]) =>
+      `<g transform="translate(${cx} ${cy})"><circle r="8" fill="${WATER}"/><circle r="5.4" fill="none"/><circle r="2.8" fill="none"/></g>`,
+  )
+  .join("")}</g></pattern></defs>`;
+
+function cityBlocks() {
+  const rand = random(11);
+  const cells = [];
+  const grid = (x0, x1, y0, y1, w, h, gap) => {
+    for (let y = y0; y < y1; y += h + gap)
+      for (let x = x0; x < x1; x += w + gap) {
+        const roll = rand();
+        if (roll < 0.06) continue;
+        cells.push(
+          `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"${roll > 0.86 ? ' fill="#e8dab9"' : ""}/>`,
+        );
+      }
+  };
+  grid(470, 880, 38, 346, 26, 18, 5);
+  grid(108, 466, 136, 650, 28, 20, 5);
+  return `<g fill="#ede1c5" stroke="#e1d1ae" stroke-width="0.8">${cells.join("")}</g>`;
+}
+
+const parks = `<g fill="${PARK}" stroke="${PARK_EDGE}"><rect x="546" y="44" width="68" height="46" rx="8"/><rect x="390" y="314" width="130" height="118" rx="26"/><rect x="396" y="560" width="64" height="48" rx="12"/><path d="M446 705V472C470 448 520 442 566 448C640 458 700 442 780 446C840 449 878 440 905 432V705Z"/></g>`;
+
+function paddies() {
+  let fields = "";
+  let rows = "";
+  for (let x = 530; x < 890; x += 38) {
+    fields += `<rect x="${x}" y="398" width="34" height="17" rx="2"/><rect x="${x + 5}" y="419" width="30" height="15" rx="2"/>`;
+    for (let y = 402; y < 414; y += 4) rows += `M${x + 3} ${y}h28`;
+    for (let y = 423; y < 432; y += 4) rows += `M${x + 8} ${y}h24`;
+  }
+  return `<g fill="#e1edc6" stroke="#c4d79d" stroke-width="0.8">${fields}</g><path d="${rows}" stroke="#b5cf8c" stroke-width="0.7" stroke-dasharray="2 2"/>`;
+}
+
+function river(d, width) {
+  return `<path d="${d}" fill="none" stroke="${PARK}" stroke-width="${width + 9}"/><path d="${d}" fill="none" stroke="${WATER_EDGE}" stroke-width="${width + 2}"/><path d="${d}" fill="none" stroke="${WATER}" stroke-width="${width}"/><path d="${d}" fill="none" stroke="#d3edf3" stroke-width="${n(width * 0.22)}" stroke-dasharray="14 20"/>`;
+}
+
+const rivers = [
+  river(
+    "M905 352C860 360 820 378 760 376C700 374 660 382 610 376C560 370 530 352 500 326C470 300 440 284 400 274C350 262 310 252 260 242C210 232 160 228 110 232C85 234 66 234 46 233",
+    20,
+  ),
+  river(
+    "M694 -4C690 60 686 120 682 170C678 215 660 250 652 300C648 330 640 352 632 374",
+    9,
+  ),
+  river(
+    "M352 -4C360 40 372 80 392 120C410 156 440 190 466 222C488 250 494 290 506 330",
+    11,
+  ),
+].join("");
+
+const roads = `<g fill="none" stroke="#fffaf0" stroke-width="3.6"><path d="M598 40V344M536 40V344M470 96H838M470 205H846"/><path d="M352 150C342 228 300 250 292 320L286 650M110 380H520M120 470H440"/></g>`;
+
+const coast =
+  "M-5 92C30 96 58 108 62 140C66 175 48 200 46 232C44 262 40 290 50 330C58 370 70 400 100 425C140 455 175 480 186 520C196 560 190 600 206 640C214 668 226 690 232 705H-5Z";
+
+const bay = `<path d="${coast}" fill="none" stroke="#f1e4c3" stroke-width="10"/><path d="${coast}" fill="url(#art-seigaiha)" stroke="${WATER_EDGE}" stroke-width="1.6"/><path d="M150 548L196 532" stroke="#7d8a8f" stroke-width="7"/><path d="M150 548L196 532" stroke="#e3e8e9" stroke-width="4.6"/>`;
+
+const hills = `<path d="M330 40C340 22 356 10 378 12C398 14 406 28 420 26C438 22 448 6 472 6C496 6 508 26 526 24C546 22 556 8 580 8C604 8 612 24 632 22C652 20 664 4 690 4C716 4 726 22 746 20C768 18 780 6 804 6C830 6 840 22 860 20C880 18 890 10 905 10V52H330Z" fill="#d2e3b4" stroke="#b2cd92"/><path d="M300 52C316 36 334 28 356 30C378 32 388 42 404 40C424 38 434 24 458 24C482 24 492 40 512 38C532 36 544 24 566 24C590 24 600 40 620 38C640 36 652 22 676 22C700 22 712 38 732 36C752 34 764 24 786 24C810 24 822 38 842 36C862 34 876 26 905 26V62C860 64 800 56 740 60C680 64 620 56 560 60C500 64 440 56 380 60C350 62 320 58 300 54Z" fill="#bcd69c" stroke="#9fc07f"/><path d="M905 28V364C884 356 870 334 874 310C878 286 858 272 862 248C866 224 848 212 854 188C860 162 842 150 848 126C854 102 838 88 848 66C855 48 874 36 905 28Z" fill="#b8d498" stroke="#98bb79"/><path d="M360 44q8 -6 16 -2M520 32q9 -6 18 -2M700 30q9 -6 18 -2M840 30q8 -5 16 -2M872 120q-6 8 -2 16M866 230q-6 8 -2 16" fill="none" stroke="#8fb373" stroke-width="1.2"/>`;
+
+const clouds = [
+  goldCloud(252, 98, 88),
+  goldCloud(372, 50, 74),
+  goldCloud(718, 46, 100),
+  goldCloud(836, 292, 64),
+  goldCloud(118, 432, 72),
+].join("");
+
+const torii = (x, y, scale) =>
+  at(
+    x,
+    y,
+    `<path d="M-9 0V-19M9 0V-19" stroke="${SHU}" stroke-width="3.2"/><path d="M-12 -14H12" stroke="${SHU}" stroke-width="2.4"/><path d="M-15 -19Q0 -17.5 15 -19L15.5 -22.5Q0 -20.5 -15.5 -22.5Z" fill="${SHU}" stroke-width="0.8"/><path d="M-16 -22.6Q0 -20.6 16 -22.6" stroke="#2f2f2f" stroke-width="2.2" fill="none"/><path d="M-10.6 0H-7.4M7.4 0H10.6" stroke="#2f2f2f" stroke-width="2.4"/>`,
+    scale,
+  );
+
+const ferrisWheel = (x, y, r, color, hub) => {
+  let spokes = "";
+  let cars = "";
+  for (let i = 0; i < 8; i++) {
+    const angle = (Math.PI * 2 * i) / 8;
+    const px = n(x + Math.cos(angle) * r);
+    const py = n(y + Math.sin(angle) * r);
+    spokes += `M${x} ${y}L${px} ${py}`;
+    cars += `<circle cx="${px}" cy="${py}" r="${n(r * 0.16)}" fill="${["#f6c443", "#7cc0d8", "#f19fb6", "#9cc56f"][i % 4]}" stroke-width="0.6"/>`;
+  }
+  return `<path d="M${n(x - r * 0.55)} ${hub}L${x} ${y}L${n(x + r * 0.55)} ${hub}" stroke="#9aa3a6" stroke-width="2" fill="none"/><path d="${spokes}" stroke="#c9cfd2" stroke-width="0.8"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${color}" stroke-width="2.2"/>${cars}<circle cx="${x}" cy="${y}" r="2" fill="${color}"/>`;
+};
+
+const ground = (rx = 46, plaza = false) =>
+  `<ellipse cy="28" rx="${rx}" ry="11.5" fill="${plaza ? "#ebdfc2" : "#dbe8bf"}" stroke="${plaza ? "#d9c9a4" : "#c2d69f"}"/>`;
+
+const landmarks = {
+  arashiyama() {
+    const rand = random(5);
+    let bamboo = "";
+    for (let i = 0; i < 13; i++) {
+      const x = n(-30 + i * 5 + (rand() - 0.5) * 2);
+      const top = n(-24 - (i % 3) * 7 - rand() * 6);
+      bamboo += `<path d="M${x} 24V${top}" stroke="#6f9f55" stroke-width="3.4"/><path d="M${x} 24V${top}" stroke="#97c674" stroke-width="1.5"/>`;
+      for (let y = 17; y > top + 4; y -= 9)
+        bamboo += `<path d="M${n(x - 1.7)} ${y}h3.4" stroke="#5f8c48" stroke-width="0.9"/>`;
+    }
+    let leaves = "";
+    for (let i = 0; i < 18; i++) {
+      const x = n(-34 + rand() * 68);
+      const y = n(-42 + rand() * 26);
+      leaves += `<ellipse cx="${x}" cy="${y}" rx="7" ry="2.6" transform="rotate(${Math.round(rand() * 180)} ${x} ${y})" fill="${LEAF[i % 3]}" stroke="#6c9852" stroke-width="0.6"/>`;
+    }
+    return (
+      `<path d="M-58 26C-46 -8 -22 -40 4 -42C30 -44 50 -20 58 6V30H-58Z" fill="#a1c387" stroke="#80a96b"/><path d="M-38 -6C-28 -22 -12 -30 4 -30" fill="none" stroke="#8fb878" stroke-width="1.2"/>` +
+      tree(-46, 12, 6, 2) +
+      tree(48, 10, 6, 0) +
+      `<path d="M-26 28Q-4 20 10 26T40 24" fill="none" stroke="#efe2c4" stroke-width="6"/>` +
+      bamboo +
+      leaves +
+      at(
+        -46,
+        6,
+        `<path d="M-9 0H9L6 4H-6Z" fill="#a8774f"/><path d="M-2 0V-5" stroke="${LINE}"/><circle cx="-2" cy="-7" r="2.2" fill="${SKIN}"/><path d="M-5.5 -8L-2 -10.8L1.5 -8Z" fill="#e2c98f"/><path d="M2 -2L10 4" stroke="#8b6b4d"/>`,
+      )
+    );
+  },
+  gion() {
+    let tiers = "";
+    for (let i = 0; i < 5; i++) {
+      const top = 26 - i * 13 - 8;
+      const body = 22 - 3 * i;
+      const eave = 42 - 5 * i;
+      tiers += `<rect x="${n(-body / 2)}" y="${top}" width="${body}" height="8" fill="#b9794f"/><rect x="${n(-body / 2 + 3)}" y="${top + 2}" width="${n(body - 6)}" height="3" fill="#f3e6cf" stroke="none"/><path d="M${n(-eave / 2)} ${top - 1}Q${n(-eave / 4)} ${top + 3} 0 ${top + 3}Q${n(eave / 4)} ${top + 3} ${n(eave / 2)} ${top - 1}L${n(body / 2 + 2)} ${top - 6}H${n(-body / 2 - 2)}Z" fill="#4e5960"/>`;
+    }
+    return (
+      ground(50) +
+      box(-50, 28, 18, 11, 9, ["#efdfc3", "#d3bd98", "#5f6b74"]) +
+      box(30, 28, 18, 11, 9, ["#efdfc3", "#d3bd98", "#5f6b74"]) +
+      tiers +
+      `<path d="M0 -38V-56" stroke="#9a7b45" stroke-width="2"/><path d="M-3 -44h6M-3 -48h6M-3 -52h6" stroke="#b8954f" stroke-width="1.4"/>` +
+      lantern(-40, 10) +
+      lantern(40, 10) +
+      tree(-30, 32, 5, 2)
+    );
+  },
+  kiyomizu() {
+    return (
+      `<path d="M-56 32C-34 22 -14 8 8 -6C24 -16 40 -28 58 -32V34H-56Z" fill="#a8c98c" stroke="#86ad6c"/>` +
+      tree(46, -14, 7, 0) +
+      tree(52, 10, 6, 2) +
+      azalea(32, 24) +
+      azalea(-48, 30) +
+      `<path d="M-40 2V28M-34 2V28M-28 2V28M-22 2V28M-16 2V28M-10 2V28M-4 2V28M2 2V28" stroke="#8e6141" stroke-width="2"/><path d="M-42 9H4M-42 16H4M-42 23H4" stroke="#8e6141" stroke-width="1.3"/><path d="M-46 2H8L15.4 -2.3H-38.6Z" fill="#dcb68b"/>` +
+      box(-34, 0, 38, 13, 15, ["#c58b5d", "#a46e48", "#c58b5d"]) +
+      `<path d="M-30 -9h30M-30 -4h30" stroke="#8a5a3c" stroke-width="0.8"/><path d="M-44 -11Q-15 -6 14 -11L8.5 -25H-31Z" fill="#6f5b4b"/><path d="M14 -11L8.5 -25L20 -19Z" fill="#5b4a3d"/><path d="M-31 -25H8.5" stroke="#4a3b30" stroke-width="2"/>` +
+      box(22, 10, 14, 9, 7, [SHU, "#b8452f", SHU]) +
+      `<path d="M19 1H38L41 -2H22Z" fill="#4e5960"/>`
+    );
+  },
+  "kyoto-station"() {
+    return (
+      ground(54, true) +
+      box(-34, 26, 70, 26, 22, ["#cfe3ea", "#9dbcc8", "#eaf3f3"]) +
+      `<path d="M-28 4v20M-22 4v20M-16 4v20M16 4v20M22 4v20M28 4v20M-34 11h70M-34 18h70" stroke="#9fb7c2" stroke-width="0.7"/><path d="M-11 26V9Q1 -1 13 9V26Z" fill="#b6d3de"/>` +
+      box(-52, 26, 16, 12, 10, ["#f4efe4", "#d8d0c0", "#fbf8f0"]) +
+      `<path d="M-47 14L-45.5 -22H-41.5L-40 14Z" fill="#fbf8f2"/><ellipse cx="-43.5" cy="-24" rx="7" ry="3.2" fill="#f4efe4"/><path d="M-50.5 -26h14v3h-14z" fill="${SHU}"/><path d="M-48 -27Q-43.5 -34 -39 -27Z" fill="#fbf8f2"/><path d="M-43.5 -31V-42" stroke="${SHU}" stroke-width="1.6"/>` +
+      tree(46, 30, 6, 1)
+    );
+  },
+  inari() {
+    let tunnel = "";
+    for (let k = 7; k >= 1; k--) {
+      const t = k / 7;
+      tunnel += torii(n(-14 + 40 * t), n(26 - 34 * t), n(0.95 - 0.5 * t));
+    }
+    return (
+      `<path d="M-56 32C-42 6 -22 -22 2 -30C24 -36 44 -20 58 0V34H-56Z" fill="#a4c589" stroke="#83aa6a"/>` +
+      tree(-40, 0, 7, 2) +
+      tree(42, -8, 7, 0) +
+      tree(50, 14, 6, 1) +
+      `<path d="M-30 30Q-10 20 6 6T30 -12" fill="none" stroke="#efe2c4" stroke-width="7"/>` +
+      tunnel +
+      torii(-22, 30, 1.3) +
+      at(
+        38,
+        26,
+        `<path d="M5 -2C11 -4 12 -12 8 -15C10 -10 8 -6 4 -6" fill="#f6f1e6"/><path d="M-6 0C-8 -6 -6 -12 -2 -14L-3 -20L1 -16L4 -20L4 -13C7 -10 7 -4 5 0Z" fill="#f6f1e6"/><path d="M-4.5 -9H4" stroke="${SHU}" stroke-width="2.4"/><circle cx="-1" cy="-12" r="0.8" fill="#333" stroke="none"/>`,
+      )
+    );
+  },
+  umeda() {
+    let floors = "";
+    for (let y = 20; y > -36; y -= 6) floors += `M-30 ${y}h18M-6 ${y}h18`;
+    return (
+      ground(50, true) +
+      box(-30, 26, 18, 64, 12, ["#b8cad7", "#8ea5b7", "#dfe8ee"]) +
+      box(-6, 26, 18, 64, 12, ["#b8cad7", "#8ea5b7", "#dfe8ee"]) +
+      `<path d="${floors}" stroke="#e2ebf1" stroke-width="0.8"/>` +
+      box(-32, -35, 46, 7, 12, ["#e3ebef", "#b9c8d2", "#f4f8f9"]) +
+      `<circle cx="-9" cy="-38.5" r="2.6" fill="#8fb8d4"/>` +
+      box(16, 26, 22, 12, 10, ["#f1d6c4", "#d5b49e", "#f8e6da"]) +
+      ferrisWheel(28, 0, 11, "#e04b3b", 14)
+    );
+  },
+  castle() {
+    const roof = (y, w, depth) => {
+      const half = n(w / 2);
+      const inset = n(w / 2 - 6);
+      const dx = n(depth * 0.62);
+      const dy = n(depth * 0.36);
+      return `<path d="M${-half} ${y}Q${n(-w / 4)} ${y + 3} 0 ${y + 3}Q${n(w / 4)} ${y + 3} ${half} ${y}L${inset} ${y - 7}H${-inset}Z" fill="#6a9e89"/><path d="M${half} ${y}L${inset} ${y - 7}L${n(inset + dx)} ${n(y - 7 - dy)}L${n(half + dx)} ${n(y - dy)}Z" fill="#558675"/><path d="M${-half} ${y}Q${n(-w / 4)} ${y + 3} 0 ${y + 3}Q${n(w / 4)} ${y + 3} ${half} ${y}" fill="none" stroke="#d8b45a" stroke-width="1.2"/>`;
+    };
+    const wall = ["#fbf8ef", "#ddd6c6", "#fffdf6"];
+    return (
+      `<rect x="-48" y="6" width="96" height="34" rx="13" fill="${WATER}" stroke="${WATER_EDGE}"/><rect x="-39" y="10" width="78" height="26" rx="9" fill="#d7e6b8" stroke="#bad295"/>` +
+      `<path d="M-30 32H30L23 8H-23Z" fill="#bfb7a5"/><path d="M-26 26H26M-24 20H24M-22 14H22M-12 32V26M8 26V20M-4 20V14M14 14V8M-16 14V8" stroke="#a39b88" stroke-width="0.8"/>` +
+      box(-18, 8, 36, 12, 10, wall) +
+      roof(-3, 50, 10) +
+      `<path d="M-8 -3L0 -11L8 -3Z" fill="#6a9e89" stroke="#d8b45a"/>` +
+      box(-13, -8, 26, 10, 8, wall) +
+      roof(-17, 38, 8) +
+      box(-9, -22, 18, 9, 7, wall) +
+      roof(-30, 28, 7) +
+      box(-6, -35, 12, 7, 5, wall) +
+      roof(-41, 22, 5) +
+      `<path d="M-6 -48q-3 -3 -1 -6q2 2 1 6zM6 -48q3 -3 1 -6q-2 2 -1 6z" fill="#e3b94d" stroke="#b48a2c" stroke-width="0.6"/><path d="M-5 -48H5" stroke="#d8b45a" stroke-width="1.4"/>` +
+      pine(-42, 24) +
+      pine(44, 26, 0.9)
+    );
+  },
+  dotonbori() {
+    return (
+      `<path d="M-58 22C-30 17 30 25 58 19V36C30 42 -30 34 -58 39Z" fill="${WATER}" stroke="${WATER_EDGE}"/><path d="M-46 28h8M-30 31h10M-8 28h7M14 32h9M34 27h8" stroke="#f6a2c0" stroke-width="1.6"/><path d="M-40 33h6M-18 33h8M24 29h6" stroke="#ffe08a" stroke-width="1.6"/>` +
+      box(-50, 22, 18, 28, 8, ["#f0b26b", "#cf8f4e", "#f6c98f"]) +
+      box(-32, 22, 16, 40, 8, ["#e46a5a", "#c4503f", "#ef8a7c"]) +
+      box(-16, 22, 20, 24, 8, ["#f6e6c4", "#d9c49f", "#fbf1da"]) +
+      box(4, 22, 16, 32, 8, ["#6cb7b0", "#4f9690", "#8fcac4"]) +
+      box(20, 22, 18, 20, 8, ["#f3cf5a", "#d2ad3e", "#f8dd85"]) +
+      panes(-47, 0, 3, 3, 3, 3, 5, 6, "#fff4d6") +
+      panes(-12, 6, 3, 2, 3.5, 3, 6, 6, "#e6a15c") +
+      panes(7, -4, 2, 3, 3.5, 3.5, 6, 7, "#fff4d6") +
+      `<rect x="-29" y="-12" width="6" height="26" rx="2" fill="#fff8e8"/><path d="M-26 -9v4M-26 -1v4M-26 7v4" stroke="${SHU}" stroke-width="2.2"/><rect x="11" y="-6" width="5" height="20" rx="2" fill="#fff8e8"/><path d="M13.5 -3v3M13.5 4v3" stroke="${AI}" stroke-width="2"/>` +
+      at(
+        -6,
+        -8,
+        `<path d="M-8 2L-13 6M-7 4L-11 9M8 2L13 6M7 4L11 9" stroke="#c43a2e" stroke-width="1.6"/><path d="M-6 -4L-10 -10M6 -4L10 -10" stroke="#c43a2e" stroke-width="1.8"/><ellipse rx="8" ry="5" fill="#e2483a"/><circle cx="-10.5" cy="-11" r="2.6" fill="#e2483a"/><circle cx="10.5" cy="-11" r="2.6" fill="#e2483a"/><circle cx="-2.5" cy="-2" r="1.2" fill="#fff"/><circle cx="2.5" cy="-2" r="1.2" fill="#fff"/>`,
+      ) +
+      at(
+        29,
+        -5,
+        `<path d="M4 -5L8 -11" stroke="#d9c4a0" stroke-width="1.2"/><circle r="6.5" fill="#c98a4b"/><path d="M-5 -2Q0 -6 5 -2" stroke="#6b3f22" stroke-width="2.2" fill="none"/><circle cx="-2" cy="1" r="0.9" fill="#6e9c45" stroke="none"/><circle cx="2" cy="2" r="0.9" fill="#6e9c45" stroke="none"/>`,
+      ) +
+      lantern(-44, 9) +
+      lantern(-37, 9) +
+      lantern(24, 9) +
+      lantern(31, 9) +
+      `<path d="M-12 32Q0 22 12 32" fill="none" stroke="#b7a98c" stroke-width="6"/><path d="M-12 32Q0 22 12 32" fill="none" stroke="#efe6d2" stroke-width="4"/>`
+    );
+  },
+  shinsekai() {
+    return (
+      ground(50, true) +
+      box(-50, 28, 22, 14, 8, ["#f3b9a0", "#d4977e", "#f8cdb9"]) +
+      box(26, 28, 22, 12, 8, ["#f6d68a", "#d6b466", "#fae4ad"]) +
+      lantern(-44, 10) +
+      lantern(-36, 10) +
+      lantern(32, 12) +
+      lantern(40, 12) +
+      `<path d="M-15 28L-5 -2M15 28L5 -2M-12 18H12M-9 8H9M-12 18L9 8M12 18L-9 8" stroke="#8f9aa0" stroke-width="1.6" fill="none"/><rect x="-5.5" y="-22" width="11" height="22" fill="#eceae2"/>` +
+      box(-11, -20, 22, 10, 8, ["#f4f1e8", "#cfcabd", "#fbf9f2"]) +
+      `<path d="M-11 -24h22" stroke="#f6c443" stroke-width="2.4"/><rect x="-4" y="-44" width="8" height="12" rx="2" fill="#eceae2"/><path d="M-4 -40h8" stroke="${SHU}" stroke-width="2"/><path d="M0 -44V-52" stroke="#8f9aa0" stroke-width="1.4"/>`
+    );
+  },
+  airport() {
+    return (
+      `<rect x="-56" y="-12" width="106" height="48" rx="15" fill="#ece2c6" stroke="#d1bf98"/><rect x="-48" y="18" width="90" height="11" rx="3" fill="#9aa3a6"/><path d="M-42 23.5h78" stroke="#fffaf0" stroke-width="1.2" stroke-dasharray="6 5"/>` +
+      `<path d="M-40 4C-20 -8 10 -10 34 0V8C10 0 -20 0 -40 10Z" fill="#dfe6e9"/><rect x="-38" y="7" width="70" height="6" fill="#a8c9d8"/>` +
+      `<rect x="-48" y="-14" width="4" height="22" fill="#f4f1ea"/><path d="M-51 -20h10l-1.5 6h-7z" fill="#a8c9d8"/>` +
+      at(
+        14,
+        23,
+        `<path d="M-9 -1H9Q12 -1 12 0T9 1H-9Z" fill="#fff"/><path d="M-2 -1L4 -7H6L3 -1M-2 1L4 7H6L3 1M-9 -1L-11 -5H-8L-6 -1" fill="#fff"/>`,
+      )
+    );
+  },
+  "shin-osaka"() {
+    return (
+      ground(54, true) +
+      box(-48, 22, 44, 30, 16, ["#e6e8e3", "#b8c0c1", "#f3f4f0"]) +
+      `<path d="M-48 2h44v3h-44z" fill="#2c6cb5" stroke="none"/>` +
+      panes(-44, 9, 6, 2, 4.5, 4, 6.6, 6.5, "#9cc1d6") +
+      panes(-44, -5, 6, 1, 4.5, 4, 6.6, 0, "#9cc1d6") +
+      `<path d="M-54 -9C-30 -17 10 -17 46 -13L50 -6C12 -10 -30 -10 -54 -3Z" fill="#f6f7f3"/><path d="M-50 -7.5C-28 -13.5 10 -13.5 47 -9.5" fill="none" stroke="#c7ced0" stroke-width="1.1"/>` +
+      `<path d="M-50 12H-76C-84 12 -86 20 -80 22H-50Z" fill="#fffdf6"/><path d="M-84 19H-50" stroke="#2c6cb5" stroke-width="1.8"/><path d="M-77 14.5h6v2.5h-6z" fill="#6d8ba3" stroke="none"/>` +
+      tree(-56, 32, 5, 0) +
+      tree(4, 32, 5, 2)
+    );
+  },
+  kyoran() {
+    return (
+      ground(46) +
+      box(-34, 26, 60, 22, 16, ["#efdfc3", "#d3bd98", "#efdfc3"]) +
+      `<path d="M-38 6H30L35 -5.9H-33Z" fill="#5f6b74"/><path d="M30 6L35 -5.9L39.9 0.2Z" fill="#48525a"/><path d="M-36.5 2.4H31.5M-35 -1.5H33" stroke="#7d8992" stroke-width="0.8"/><path d="M-33 -5.9H35" stroke="#3f474e" stroke-width="2"/>` +
+      `<path d="M-30 12v13M-27 12v13M-24 12v13M-21 12v13M-18 12v13M-15 12v13M-12 12v13M-9 12v13M-6 12v13" stroke="#8a5a3c"/><rect x="-29" y="7.5" width="22" height="3" rx="1" fill="#fff6e4" stroke-width="0.6"/>` +
+      `<rect x="2" y="10" width="12" height="16" fill="#3d3431"/><path d="M1 10h14v7H1z" fill="${AI}"/><path d="M5.7 10v7M10.3 10v7" stroke="#e9eef5" stroke-width="0.8"/><circle cx="8" cy="13" r="1.6" fill="#f3f0e6" stroke="none"/>` +
+      lantern(19, 13) +
+      azalea(-40, 26) +
+      tree(42, 30, 6, 0)
+    );
+  },
+  eslead() {
+    return (
+      ground(46, true) +
+      box(-18, 28, 30, 56, 18, ["#e8d9c3", "#c9b499", "#f3e9da"]) +
+      panes(-14, -22, 4, 7, 4, 4, 6.5, 6.5, "#8fb5c9") +
+      `<rect x="-8" y="18" width="10" height="10" fill="#6d5a4a"/><path d="M-12 18h18" stroke="#6d5a4a" stroke-width="2"/>` +
+      `<path d="M0 -31V-46" stroke="#7d5c42" stroke-width="1.4"/><path d="M0 -46L13 -42L0 -38Z" fill="${SHU}"/><path d="M4.6 -42.6a1.3 1.3 0 0 1 2.4 0a1.3 1.3 0 0 1 2.4 0q0 1.6 -2.4 2.8q-2.4 -1.2 -2.4 -2.8z" fill="#fff" stroke="none"/>` +
+      tree(-32, 30, 6, 0) +
+      tree(36, 30, 6, 2) +
+      azalea(24, 30)
+    );
+  },
+  usj() {
+    return (
+      `<rect x="-54" y="-14" width="108" height="50" rx="16" fill="#efe3c6" stroke="#d9c79f"/>` +
+      ferrisWheel(-34, -6, 15, "#3973c0", 30) +
+      `<path d="M-14 28C-8 4 4 -18 14 -6C20 2 22 -8 30 -2C38 4 40 18 48 24" fill="none" stroke="#b9a58a" stroke-width="5"/><path d="M-14 28C-8 4 4 -18 14 -6C20 2 22 -8 30 -2C38 4 40 18 48 24" fill="none" stroke="${SHU}" stroke-width="2.4"/><circle cx="8" cy="-3" r="7.5" fill="none" stroke="${SHU}" stroke-width="2.2"/><path d="M-4 30V8M14 30V-2M30 30V0M42 30V14" stroke="#b9a58a" stroke-width="1.2"/>` +
+      `<ellipse cx="4" cy="31" rx="13" ry="4" fill="#cfd8dc"/><circle cx="4" cy="18" r="10" fill="#4f86c6"/><path d="M-6 18h20M-4 12q8 3 16 0M-4 24q8 -3 16 0" stroke="#d9e8f6" stroke-width="0.9" fill="none"/><ellipse cx="4" cy="18" rx="4.5" ry="10" fill="none" stroke="#d9e8f6" stroke-width="0.9"/>`
+    );
+  },
+  kaiyukan() {
+    let mosaic = "";
+    for (let i = 0; i < 11; i++)
+      mosaic += `<rect x="${-18 + i * 4}" y="-1" width="4" height="5" fill="${[SHU, "#f0a03a", "#2f5f93"][i % 3]}" stroke="none"/>`;
+    return (
+      `<rect x="-54" y="-10" width="106" height="46" rx="14" fill="#e9e1ca" stroke="#d1c29f"/>` +
+      ferrisWheel(-36, -8, 17, "#f0a03a", 30) +
+      box(-18, 28, 44, 30, 18, ["#3f78b5", "#2d5f93", "#6f9fd0"]) +
+      mosaic +
+      at(
+        4,
+        16,
+        `<path d="M-12 0C-8 -4 4 -5 10 -2L14 -6L13 0L14 6L10 2C4 5 -8 4 -12 0Z" fill="#26476e" stroke="#dcecf7" stroke-width="0.7"/><g fill="#dcecf7" stroke="none"><circle cx="-6" cy="-1" r="0.8"/><circle cx="-2" cy="0.5" r="0.8"/><circle cx="2" cy="-1.5" r="0.8"/><circle cx="5" cy="0.5" r="0.8"/></g>`,
+      )
+    );
+  },
+};
+
+function landmark(place) {
+  const draw = landmarks[place.id];
+  return at(
+    place.x,
+    place.y,
+    draw
+      ? draw()
+      : `<use href="#art-${place.symbol}" x="-36" y="-44" width="72" height="72"/>`,
+  );
+}
+
+const scenery = [
+  [400, 334, 7, 0],
+  [508, 334, 7, 1],
+  [398, 420, 7, 2],
+  [512, 420, 7, 0],
+  [556, 58, 6, 0],
+  [576, 82, 6, 2],
+  [600, 60, 6, 1],
+  [406, 574, 6, 1],
+  [450, 576, 6, 0],
+  [428, 602, 6, 2],
+  [672, 62, 5, 0],
+  [698, 112, 5, 2],
+  [668, 142, 5, 1],
+  [800, 394, 6, 1],
+  [702, 394, 6, 0],
+  [590, 392, 6, 2],
+  [180, 250, 5, 1],
+  [204, 222, 5, 2],
+  [476, 474, 9, 0],
+  [893, 468, 8, 2],
+  [888, 590, 9, 1],
+  [470, 612, 8, 0],
+]
+  .map(([x, y, size, tone]) => tree(x, y, size, tone))
+  .concat(
+    [
+      [396, 404],
+      [514, 404],
+      [880, 540],
+      [482, 548],
+      [612, 588],
+      [652, 470],
+    ].map(([x, y]) => azalea(x, y)),
+    [pine(404, 388), pine(506, 388, 0.9)],
+  )
+  .join("");
+
+const extras = [
+  at(
+    523,
+    159,
+    `<path d="M-30 -5H20C28 -5 34 -1 36 5H-30Z" fill="#fffdf6"/><path d="M-30 1.5H35.2" stroke="#2c6cb5" stroke-width="1.8"/><g fill="#6d8ba3" stroke="none"><rect x="-26" y="-3.4" width="5" height="2.6" rx="1"/><rect x="-18" y="-3.4" width="5" height="2.6" rx="1"/><rect x="-10" y="-3.4" width="5" height="2.6" rx="1"/><rect x="-2" y="-3.4" width="5" height="2.6" rx="1"/><rect x="6" y="-3.4" width="5" height="2.6" rx="1"/></g>`,
+    1,
+  ),
+  at(
+    30,
+    178,
+    `<path d="M-10 6H10L7 10H-7Z" fill="#b07d55"/><path d="M0 6V-14" stroke="${LINE}"/><path d="M1 -13L11 4H1Z" fill="#fffaf0"/><path d="M-1 -10L-9 4H-1Z" fill="#f6c9b8"/>`,
+  ),
+  at(
+    30,
+    414,
+    `<path d="M-14 2H14L10 8H-10Z" fill="#fffaf0"/><path d="M-8 2V-5H6V2Z" fill="${SHU}"/><path d="M-6 -3h3v2h-3zM0 -3h3v2h-3z" fill="#bfe0ea" stroke="none"/><path d="M-1 -5V-11"/><path d="M-1 -11L5 -9L-1 -7Z" fill="#f6c443"/><path d="M-16 12q4 -2 8 0t8 0t8 0t8 0" fill="none" stroke="#fff"/>`,
+  ),
+  at(
+    40,
+    505,
+    `<g transform="rotate(-24)"><path d="M-12 -1.5H10Q14 -1.5 14 0T10 1.5H-12Z" fill="#fff"/><path d="M-2 -1.5L5 -9H7.5L4 -1.5M-2 1.5L5 9H7.5L4 1.5M-12 -1.5L-14.5 -6H-11L-8 -1.5" fill="#fff"/></g>`,
+  ),
+  at(
+    74,
+    668,
+    `<path d="M-30 0C-24 -8 -6 -10 12 -7C20 -6 26 -3 30 -8L34 -14L33 0L36 10L28 4C22 8 4 10 -12 8C-22 7 -30 5 -30 0Z" fill="#5f7f9a"/><path d="M-26 2C-14 6 6 6 24 2" fill="none" stroke="#dbe9ef" stroke-width="1.2"/><g fill="#e9f3f7" stroke="none"><circle cx="-12" cy="-3" r="1.1"/><circle cx="-6" cy="-5" r="1.1"/><circle cx="0" cy="-3" r="1.1"/><circle cx="6" cy="-5" r="1.1"/><circle cx="12" cy="-3" r="1.1"/><circle cx="-3" cy="-7" r="1"/><circle cx="9" cy="-7" r="1"/></g><circle cx="-23" cy="-1.5" r="1.3" fill="#1f2a33" stroke="none"/><path d="M-29 2q3 2 6 1" fill="none"/>`,
+  ),
+  sticker(
+    838,
+    128,
+    `<path d="M-8 9L8 -9" stroke="#a07a52" stroke-width="1.6"/><circle cx="-4.5" cy="5" r="4" fill="#9cc77d"/><circle r="4" fill="#fbf6ec"/><circle cx="4.5" cy="-5" r="4" fill="#f4a9b8"/>`,
+  ),
+  sticker(
+    508,
+    96,
+    `<path d="M-4.5 0L0 10L4.5 0Z" fill="#e3b26e"/><path d="M-6 0C-8 -4 -3 -5 -2 -6C-4 -10 3 -12 3 -8C7 -7 6 -2 6 0Z" fill="#9cc56f"/>`,
+  ),
+  sticker(
+    446,
+    510,
+    `<path d="M-7 10L4 -10M-1 11L9 -8" stroke="#a07a52" stroke-width="1.3"/><g fill="#e9b45c" stroke="#b9853a" stroke-width="0.8"><ellipse cx="-3.5" cy="3" rx="3.4" ry="2.6" transform="rotate(-60 -3.5 3)"/><ellipse cx="0" cy="-3" rx="3.4" ry="2.6" transform="rotate(-60 0 -3)"/><ellipse cx="3.5" cy="5" rx="3.4" ry="2.6" transform="rotate(-60 3.5 5)"/><ellipse cx="6.5" cy="-1" rx="3.4" ry="2.6" transform="rotate(-60 6.5 -1)"/></g>`,
+  ),
+  at(
+    226,
+    66,
+    `<path d="M9 2Q16 -4 13 -12" stroke="${LINE}" stroke-width="7" fill="none"/><path d="M9 2Q16 -4 13 -12" stroke="#fffaf2" stroke-width="5" fill="none"/><ellipse cy="10" rx="11" ry="12" fill="#fffaf2"/><path d="M-9 -12L-7 -20L-2 -15M9 -12L7 -20L2 -15" fill="#fffaf2"/><circle cy="-6" r="10" fill="#fffaf2"/><circle cx="5" cy="-11" r="2.6" fill="#f0a35a" stroke="none"/><path d="M-5.5 -6q2 -2 4 0M1.5 -6q2 -2 4 0" fill="none"/><path d="M-1.5 -2.5q1.5 1.2 3 0" fill="none" stroke="#c0675a"/><path d="M-8 1H8" stroke="${SHU}" stroke-width="2.6"/><circle cy="4" r="2.4" fill="#e9c14f"/>`,
+  ),
+].join("");
+
+const ADULT = { head: 19, torso: 40, legs: 38, width: 32 };
+const KID4 = { head: 15.5, torso: 24, legs: 21, width: 22 };
+const KID2 = { head: 14, torso: 19, legs: 16, width: 19 };
+
+function face(x, cy, r, glasses) {
+  const ey = n(cy + r * 0.15);
+  const dx = n(r * 0.38);
+  return (
+    `<g stroke="none"><ellipse cx="${n(x - dx)}" cy="${ey}" rx="1.7" ry="2.2" fill="#3b2a22"/><ellipse cx="${n(x + dx)}" cy="${ey}" rx="1.7" ry="2.2" fill="#3b2a22"/><circle cx="${n(x - dx - 3)}" cy="${n(ey + 4.6)}" r="2.8" fill="#f2a09f" opacity="0.55"/><circle cx="${n(x + dx + 3)}" cy="${n(ey + 4.6)}" r="2.8" fill="#f2a09f" opacity="0.55"/></g><path d="M${n(x - 2.6)} ${n(ey + 4.4)}q2.6 2.6 5.2 0" fill="none" stroke="#7a3b2e" stroke-width="1.2"/>` +
+    (glasses
+      ? `<g fill="none" stroke="#2d2a2a" stroke-width="1.1"><rect x="${n(x - dx - 4.4)}" y="${n(ey - 3.3)}" width="8.8" height="6.4" rx="1.8"/><rect x="${n(x + dx - 4.4)}" y="${n(ey - 3.3)}" width="8.8" height="6.4" rx="1.8"/><path d="M${n(x - dx + 4.4)} ${ey}H${n(x + dx - 4.4)}"/></g>`
+      : "")
+  );
+}
+
+function hairFront(x, cy, r, hair, style) {
+  const cap = (lift) =>
+    `<path d="M${n(x - r - 0.5)} ${n(cy + 1)}C${n(x - r - 1)} ${n(cy - r - lift)} ${n(x + r + 1)} ${n(cy - r - lift - 2)} ${n(x + r + 0.5)} ${n(cy + 1)}C${n(x + r * 0.6)} ${n(cy - r * 0.45)} ${n(x - r * 0.2)} ${n(cy - r * 0.55)} ${n(x - r - 0.5)} ${n(cy + 1)}Z" fill="${hair}"/>`;
+  if (style === "bun")
+    return `<circle cx="${n(x + r * 0.2)}" cy="${n(cy - r - 2)}" r="${n(r * 0.4)}" fill="${hair}"/>${cap(3)}`;
+  if (style === "long")
+    return `<path d="M${n(x - r - 1)} ${n(cy + 4)}C${n(x - r - 2)} ${n(cy - r - 4)} ${n(x + r + 2)} ${n(cy - r - 5)} ${n(x + r + 1)} ${n(cy + 4)}C${n(x + r * 0.5)} ${n(cy - r * 0.3)} ${n(x - r * 0.1)} ${n(cy - r * 0.62)} ${n(x - r * 0.35)} ${n(cy - r * 0.45)}C${n(x - r * 0.6)} ${n(cy - r * 0.2)} ${n(x - r * 0.85)} ${n(cy)} ${n(x - r - 1)} ${n(cy + 4)}Z" fill="${hair}"/>`;
+  return cap(style === "kid" ? 1 : 2);
+}
+
+function person({
+  x,
+  feet,
+  size,
+  shirt,
+  pants,
+  hair,
+  hairStyle,
+  glasses = false,
+  back = "",
+  front = "",
+  hands = true,
+}) {
+  const hip = feet - size.legs;
+  const neck = hip - size.torso;
+  const cy = neck - size.head + 3;
+  const half = size.width / 2;
+  const leg = n(half * 0.6);
+  const armW = n(size.width * 0.24);
+  const handY = n(hip - 2);
+  const arms = `M${n(x - half + 1)} ${neck + 5}L${n(x - half - 3)} ${handY}M${n(x + half - 1)} ${neck + 5}L${n(x + half + 3)} ${handY}`;
+  return [
+    hairStyle === "long"
+      ? `<path d="M${n(x - size.head - 2)} ${n(cy)}C${n(x - size.head - 3)} ${n(cy - size.head - 7)} ${n(x + size.head + 3)} ${n(cy - size.head - 7)} ${n(x + size.head + 2)} ${n(cy)}L${n(x + size.head + 3)} ${n(cy + size.head + 8)}Q${x} ${n(cy + size.head + 13)} ${n(x - size.head - 3)} ${n(cy + size.head + 8)}Z" fill="${hair}"/>`
+      : "",
+    back,
+    `<rect x="${n(x - leg - 1)}" y="${n(hip - 3)}" width="${leg}" height="${size.legs}" rx="3" fill="${pants}"/><rect x="${x + 1}" y="${n(hip - 3)}" width="${leg}" height="${size.legs}" rx="3" fill="${pants}"/>`,
+    `<ellipse cx="${n(x - leg / 2 - 1.5)}" cy="${feet - 1}" rx="${n(leg * 0.72)}" ry="2.6" fill="#4a3c33"/><ellipse cx="${n(x + leg / 2 + 1.5)}" cy="${feet - 1}" rx="${n(leg * 0.72)}" ry="2.6" fill="#4a3c33"/>`,
+    hands
+      ? `<path d="${arms}" stroke="${LINE}" stroke-width="${n(armW + 2)}" fill="none"/><path d="${arms}" stroke="${shirt}" stroke-width="${armW}" fill="none"/>`
+      : "",
+    `<path d="M${n(x - half + 1)} ${n(neck + 2)}Q${x} ${n(neck - 3)} ${n(x + half - 1)} ${n(neck + 2)}L${n(x + half + 1)} ${n(hip + 1)}H${n(x - half - 1)}Z" fill="${shirt}"/>`,
+    hands
+      ? `<circle cx="${n(x - half - 3)}" cy="${handY}" r="${n(armW * 0.55)}" fill="${SKIN}"/><circle cx="${n(x + half + 3)}" cy="${handY}" r="${n(armW * 0.55)}" fill="${SKIN}"/>`
+      : "",
+    `<circle cx="${x}" cy="${n(cy)}" r="${size.head}" fill="${SKIN}"/>`,
+    face(x, cy, size.head, glasses),
+    hairFront(x, cy, size.head, hair, hairStyle),
+    front,
+  ].join("");
+}
+
+function koinobori(x, top, bottom) {
+  const carp = (y, length, body, belly, tilt) => {
+    const h = n(length * 0.21);
+    return at(
+      x + 2,
+      y,
+      `<g transform="rotate(${tilt})"><path d="M0 ${n(-h / 2)}C${n(length * 0.3)} ${n(-h * 0.95)} ${n(length * 0.7)} ${n(-h * 0.75)} ${n(length * 0.82)} ${n(-h * 0.25)}L${length} ${n(-h * 0.8)}L${n(length * 0.92)} 0L${length} ${n(h * 0.8)}L${n(length * 0.82)} ${n(h * 0.25)}C${n(length * 0.7)} ${n(h * 0.75)} ${n(length * 0.3)} ${n(h * 0.95)} 0 ${n(h / 2)}Z" fill="${body}"/><path d="M${n(length * 0.3)} ${n(-h * 0.5)}q${n(h * 0.35)} ${n(h * 0.5)} 0 ${n(h)}M${n(length * 0.45)} ${n(-h * 0.5)}q${n(h * 0.35)} ${n(h * 0.5)} 0 ${n(h)}M${n(length * 0.6)} ${n(-h * 0.42)}q${n(h * 0.3)} ${n(h * 0.42)} 0 ${n(h * 0.84)}" fill="none" stroke="${belly}" stroke-width="1.1"/><circle cx="${n(length * 0.11)}" cy="${n(-h * 0.08)}" r="${n(h * 0.22)}" fill="#fff"/><circle cx="${n(length * 0.11)}" cy="${n(-h * 0.08)}" r="${n(h * 0.1)}" fill="#222" stroke="none"/></g>`,
+    );
+  };
+  return (
+    `<path d="M${x} ${bottom}V${top}" stroke="#8b6a4b" stroke-width="3"/>` +
+    at(
+      x,
+      top,
+      `<path d="M0 0L-6 -4M0 0L6 -4M0 0L-7 2M0 0L7 2M0 0L0 -7" stroke="#e3b94d" stroke-width="2"/><circle r="2.6" fill="#e3b94d"/>`,
+    ) +
+    at(
+      x + 2,
+      top + 8,
+      `<path d="M0 -4C20 -6 40 -2 62 -5L56 0L62 5C40 2 20 6 0 4Z" fill="#fffaf0"/><path d="M0 -2.4C20 -4 40 0 60 -3M0 0C20 -2 40 2 58 0M0 2.4C20 0 40 4 60 3" fill="none" stroke-width="1.5" stroke="${AI}"/><path d="M0 -1.2C20 -3 40 1 59 -1.5" fill="none" stroke="${SHU}" stroke-width="1.3"/><path d="M0 1.2C20 -1 40 3 59 1.5" fill="none" stroke="#e8c14a" stroke-width="1.3"/>`,
+    ) +
+    carp(top + 24, 76, "#34404f", "#7f8a96", 3) +
+    carp(top + 44, 66, SHU, "#f6b3a3", -2) +
+    carp(top + 62, 54, "#3973c0", "#a9c7ee", 4)
+  );
+}
+
+function familyScene() {
+  const portrait = (id) => families.find((family) => family.id === id).portrait;
+  const dodo = portrait("dodo");
+  const mulan = portrait("mulan");
+  const feet = dodo.y + 82;
+  const dad = dodo.x - 47;
+  const boy = dodo.x - 4;
+  const mom = dodo.x + 39;
+  const papa = mulan.x - 62;
+  const son = mulan.x - 18;
+  const mama = mulan.x + 34;
+  const momNeck = feet - ADULT.legs - ADULT.torso;
+  const flowers = [
+    [490, 640, "#fff"],
+    [520, 652, "#f6c443"],
+    [640, 646, "#f19fb6"],
+    [700, 652, "#fff"],
+    [860, 646, "#f6c443"],
+    [880, 660, "#f19fb6"],
+  ]
+    .map(
+      ([x, y, color]) =>
+        `<circle cx="${x}" cy="${y}" r="2.2" fill="${color}" stroke="#d8c69a" stroke-width="0.6"/>`,
+    )
+    .join("");
+  const baby = `<path d="M${mama - 4} ${momNeck + 16}C${mama - 6} ${momNeck + 30} ${mama + 20} ${momNeck + 34} ${mama + 22} ${momNeck + 20}C${mama + 20} ${momNeck + 10} ${mama} ${momNeck + 8} ${mama - 4} ${momNeck + 16}Z" fill="#fbf3e1"/><circle cx="${mama + 10}" cy="${momNeck + 8}" r="10" fill="${SKIN}"/>${face(mama + 10, momNeck + 8, 10, false)}<path d="M${mama} ${momNeck + 5}C${mama} ${momNeck - 6} ${mama + 20} ${momNeck - 6} ${mama + 20} ${momNeck + 5}Z" fill="#f4a6b8"/><path d="M${mama - 3} ${momNeck + 5}H${mama + 23}" stroke="#e48aa0" stroke-width="2.4"/>`;
+  const holding = `<path d="M${mama - 15} ${momNeck + 5}Q${mama - 20} ${momNeck + 28} ${mama + 6} ${momNeck + 30}M${mama + 15} ${momNeck + 5}Q${mama + 26} ${momNeck + 14} ${mama + 20} ${momNeck + 26}" stroke="${LINE}" stroke-width="9.7" fill="none"/><path d="M${mama - 15} ${momNeck + 5}Q${mama - 20} ${momNeck + 28} ${mama + 6} ${momNeck + 30}M${mama + 15} ${momNeck + 5}Q${mama + 26} ${momNeck + 14} ${mama + 20} ${momNeck + 26}" stroke="#cf6f4f" stroke-width="7.7" fill="none"/><circle cx="${mama + 7}" cy="${momNeck + 30}" r="4.2" fill="${SKIN}"/><circle cx="${mama + 20}" cy="${momNeck + 27}" r="4.2" fill="${SKIN}"/>`;
+  const straps = (x, top, width, color) =>
+    `<path d="M${n(x - width * 0.32)} ${top}V${top + 18}M${n(x + width * 0.32)} ${top}V${top + 18}" stroke="${color}" stroke-width="2.6"/>`;
+  const dadNeck = momNeck;
+  const kidNeck = feet - KID4.legs - KID4.torso;
+  const sonNeck = feet - KID2.legs - KID2.torso;
+  const grow = (cx, body) =>
+    `<g transform="translate(${cx} ${feet}) scale(1.18) translate(${-cx} ${-feet})">${body}</g>`;
+  const meadow =
+    [
+      [522, 462, 6, 2],
+      [612, 456, 6, 0],
+      [850, 458, 6, 1],
+      [880, 520, 7, 0],
+    ]
+      .map(([x, y, size, tone]) => tree(x, y, size, tone))
+      .join("") +
+    azalea(560, 470) +
+    azalea(830, 480);
+  return (
+    `<ellipse cx="${(dodo.x + mulan.x) / 2}" cy="${feet + 2}" rx="230" ry="16" fill="#c8dea1" stroke="none"/>` +
+    flowers +
+    meadow +
+    koinobori(
+      (dodo.x + dodo.width / 2 + mulan.x - mulan.width / 2) / 2,
+      dodo.y - 146,
+      feet + 2,
+    ) +
+    grow(
+      dodo.x,
+      person({
+        x: dad,
+        feet,
+        size: ADULT,
+        shirt: "#9aac78",
+        pants: "#d7c299",
+        hair: "#3b2b22",
+        hairStyle: "short",
+        back: `<rect x="${dad - 25}" y="${dadNeck + 4}" width="16" height="26" rx="5" fill="#8a7458"/>`,
+        front: straps(dad, dadNeck + 4, ADULT.width, "#6e5a44"),
+      }) +
+        person({
+          x: boy,
+          feet,
+          size: KID4,
+          shirt: "#f4c443",
+          pants: "#33507a",
+          hair: "#3b2b22",
+          hairStyle: "kid",
+          back: `<rect x="${boy - 13}" y="${kidNeck + 2}" width="26" height="22" rx="6" fill="#4f7fc0"/>`,
+          front: straps(boy, kidNeck + 3, KID4.width, "#3a64a3"),
+        }) +
+        person({
+          x: mom,
+          feet,
+          size: ADULT,
+          shirt: "#f2b39a",
+          pants: "#e8d6b5",
+          hair: "#5a3a28",
+          hairStyle: "long",
+          front: `<path d="M${mom - 14} ${momNeck + 4}L${mom + 13} ${momNeck + 32}" stroke="#a5704c" stroke-width="1.8"/><rect x="${mom + 9}" y="${momNeck + 30}" width="12" height="9" rx="3" fill="#c98a5b"/>`,
+        }),
+    ) +
+    grow(
+      mulan.x,
+      person({
+        x: papa,
+        feet,
+        size: ADULT,
+        shirt: "#2f4a73",
+        pants: "#8d8f95",
+        hair: "#2f241e",
+        hairStyle: "short",
+        glasses: true,
+      }) +
+        person({
+          x: son,
+          feet,
+          size: KID2,
+          shirt: "#fffaf0",
+          pants: "#9fd8c4",
+          hair: "#3b2b22",
+          hairStyle: "kid",
+          front: `<path d="M${son - 6} ${sonNeck + 7}h12v${KID2.torso - 6}h-12z" fill="#9fd8c4"/><path d="M${son - 6} ${sonNeck + 7}L${son - 8} ${sonNeck + 1}M${son + 6} ${sonNeck + 7}L${son + 8} ${sonNeck + 1}" stroke="#7cc2ab" stroke-width="2"/>`,
+        }) +
+        person({
+          x: mama,
+          feet,
+          size: ADULT,
+          shirt: "#cf6f4f",
+          pants: "#efe2c8",
+          hair: "#3b2a22",
+          hairStyle: "bun",
+          hands: false,
+          front: baby + holding,
+        }),
+    )
+  );
+}
+
+const titleCard = `<rect x="14" y="14" width="190" height="74" rx="10" fill="#fffaf0" stroke="${AI}" stroke-width="1.4"/><rect x="18.5" y="18.5" width="181" height="65" rx="7" fill="none" stroke="${AI}" stroke-width="0.6" opacity="0.6"/>${at(46, 51, `<g transform="rotate(-4)"><rect x="-16" y="-16" width="32" height="32" rx="5" fill="${SHU}" stroke="#b8452f"/><text y="7.5" text-anchor="middle" class="map-art-seal">旅</text></g>`)}<text x="74" y="42" class="map-art-heading">京阪旅行地圖</text><text x="74" y="60" class="map-art-sub">2027.4.24 — 5.1</text><text x="74" y="76" class="map-art-note">兩家七人的春日小旅行</text>`;
+
+const compass = at(
+  866,
+  42,
+  `<circle r="17" fill="#fffaf0" stroke="${AI}" stroke-width="1.2"/><path d="M-13 0L0 -3L13 0L0 3Z" fill="${AI}" opacity="0.4" stroke="none"/><path d="M0 -13L4 0L0 13L-4 0Z" fill="${AI}" stroke="none"/><path d="M0 -13L4 0H-4Z" fill="${SHU}" stroke="none"/><circle r="1.8" fill="#fffaf0" stroke="none"/><text y="-21" text-anchor="middle" class="map-art-compass">北</text>`,
+);
+
+function dayLegend() {
+  const cells = days
+    .map((day, i) => {
+      const [, month, date] = day.date.split("-");
+      const cx = 254 + (i % 4) * 51;
+      const cy = 661 + Math.floor(i / 4) * 17;
+      return `<circle cx="${cx}" cy="${cy}" r="6.6" fill="${dayColor(i + 1)}" stroke="#fffaf0" stroke-width="1.4"/><text x="${cx}" y="${cy + 3.1}" text-anchor="middle" class="map-art-day">${i + 1}</text><text x="${cx + 10}" y="${cy + 3.5}" class="map-art-date">${Number(month)}/${Number(date)}</text>`;
+    })
+    .join("");
+  return `<rect x="238" y="632" width="218" height="56" rx="9" fill="#fffaf0" stroke="${AI}" stroke-width="1.2"/><text x="248" y="647" class="map-art-legend-title">每日行程顏色</text>${cells}`;
+}
+
+export function renderMapArt() {
+  const sights = [...places]
+    .sort((a, b) => a.y - b.y)
+    .map(landmark)
+    .join("");
+  return `<g class="map-art" aria-hidden="true" stroke="${LINE}" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">${defs}<rect width="900" height="700" fill="${PAPER}" stroke="none"/>${cityBlocks()}${parks}${paddies()}${rivers}${roads}${bay}${hills}${clouds}${scenery}${sights}${extras}${familyScene()}${titleCard}${compass}${dayLegend()}<rect x="4.5" y="4.5" width="891" height="691" rx="10" fill="none" stroke="${AI}" stroke-width="1.6" opacity="0.45"/><rect x="9" y="9" width="882" height="682" rx="7" fill="none" stroke="${AI}" stroke-width="0.6" opacity="0.35"/></g>`;
+}

@@ -8,6 +8,7 @@ import {
   stays,
 } from "./data.js";
 import { renderMap } from "./map.js";
+import { dayColor } from "./map-art.js";
 import {
   formatDate,
   readDay,
@@ -185,7 +186,7 @@ function selectPlace(id, update = true) {
 }
 
 function routeContent(route, isDialog = false) {
-  return `<div class="route-detail-body">${routePhoto(route)}<span class="route-kicker ${route.color}">${icon("train")} ${route.line}</span><h3 ${isDialog ? 'id="route-dialog-title"' : ""}>${route.name}</h3><p class="route-status">${statusName(route.status)}${route.family ? `・${familyName(route.family)}` : ""} · 班次／票券另確認</p><div class="route-stations"><strong>${route.from}</strong><span>↓ <em>${route.duration}</em></span><strong>${route.to}</strong></div><div class="route-date">${icon("calendar")} ${formatDate(days[route.day - 1].date)} · Day ${route.day}<br><span>${route.time} · 日本時間</span></div><ol class="route-steps">${route.steps.map((step) => `<li>${step}</li>`).join("")}</ol><p class="route-note">${icon("info")}${route.note}</p><a class="button button-primary" href="${directionsURL(route.queryFrom, route.queryTo)}" target="_blank" rel="noopener noreferrer">查詢實際交通 ${icon("external")}</a><a class="detail-source" href="${route.source}" target="_blank" rel="noopener noreferrer">官方交通資訊 ↗</a></div>`;
+  return `<div class="route-detail-body">${routePhoto(route)}<span class="route-kicker" style="--day-color: ${dayColor(route.day)}">${icon("train")} ${route.line}</span><h3 ${isDialog ? 'id="route-dialog-title"' : ""}>${route.name}</h3><p class="route-status">${statusName(route.status)}${route.family ? `・${familyName(route.family)}` : ""} · 班次／票券另確認</p><div class="route-stations"><strong>${route.from}</strong><span>↓ <em>${route.duration}</em></span><strong>${route.to}</strong></div><div class="route-date">${icon("calendar")} ${formatDate(days[route.day - 1].date)} · Day ${route.day}<br><span>${route.time} · 日本時間</span></div><ol class="route-steps">${route.steps.map((step) => `<li>${step}</li>`).join("")}</ol><p class="route-note">${icon("info")}${route.note}</p><a class="button button-primary" href="${directionsURL(route.queryFrom, route.queryTo)}" target="_blank" rel="noopener noreferrer">查詢實際交通 ${icon("external")}</a><a class="detail-source" href="${route.source}" target="_blank" rel="noopener noreferrer">官方交通資訊 ↗</a></div>`;
 }
 
 function selectRoute(id, modal = false, update = true) {
@@ -291,7 +292,7 @@ function renderTransport() {
   $("#transport-grid").innerHTML = routes
     .map(
       (route, i) =>
-        `<button class="transport-card" data-route="${route.id}"><div class="transport-top"><span class="transport-icon ${route.color}">${icon("train")}</span><span>DAY ${String(route.day).padStart(2, "0")} · ${days[route.day - 1].date.slice(5).replace("-", ".")}</span><span class="transport-index">0${i + 1}</span></div><span class="transport-line">${route.line}</span><strong>${route.from} <span>→</span> ${route.to}</strong><span class="transport-bottom"><span>${icon("clock")} ${route.duration}</span><span class="transport-arrow">${icon("arrow")}</span></span></button>`,
+        `<button class="transport-card" data-route="${route.id}"><div class="transport-top"><span class="transport-icon" style="--day-color: ${dayColor(route.day)}">${icon("train")}</span><span>DAY ${String(route.day).padStart(2, "0")} · ${days[route.day - 1].date.slice(5).replace("-", ".")}</span><span class="transport-index">0${i + 1}</span></div><span class="transport-line">${route.line}</span><strong>${route.from} <span>→</span> ${route.to}</strong><span class="transport-bottom"><span>${icon("clock")} ${route.duration}</span><span class="transport-arrow">${icon("arrow")}</span></span></button>`,
     )
     .join("");
 }
