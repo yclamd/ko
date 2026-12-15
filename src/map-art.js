@@ -564,14 +564,45 @@ function face(x, cy, r, glasses) {
   );
 }
 
-function hairFront(x, cy, r, hair, style) {
-  const cap = (lift) =>
-    `<path d="M${n(x - r - 0.5)} ${n(cy + 1)}C${n(x - r - 1)} ${n(cy - r - lift)} ${n(x + r + 1)} ${n(cy - r - lift - 2)} ${n(x + r + 0.5)} ${n(cy + 1)}C${n(x + r * 0.6)} ${n(cy - r * 0.45)} ${n(x - r * 0.2)} ${n(cy - r * 0.55)} ${n(x - r - 0.5)} ${n(cy + 1)}Z" fill="${hair}"/>`;
-  if (style === "bun")
-    return `<circle cx="${n(x + r * 0.2)}" cy="${n(cy - r - 2)}" r="${n(r * 0.4)}" fill="${hair}"/>${cap(3)}`;
+function hairBack(x, cy, r, hair, style) {
+  const p = (dx, dy) => `${n(x + r * dx)} ${n(cy + r * dy)}`;
   if (style === "long")
-    return `<path d="M${n(x - r - 1)} ${n(cy + 4)}C${n(x - r - 2)} ${n(cy - r - 4)} ${n(x + r + 2)} ${n(cy - r - 5)} ${n(x + r + 1)} ${n(cy + 4)}C${n(x + r * 0.5)} ${n(cy - r * 0.3)} ${n(x - r * 0.1)} ${n(cy - r * 0.62)} ${n(x - r * 0.35)} ${n(cy - r * 0.45)}C${n(x - r * 0.6)} ${n(cy - r * 0.2)} ${n(x - r * 0.85)} ${n(cy)} ${n(x - r - 1)} ${n(cy + 4)}Z" fill="${hair}"/>`;
-  return cap(style === "kid" ? 1 : 2);
+    return `<path d="M${n(x - r - 2)} ${n(cy)}C${n(x - r - 3)} ${n(cy - r - 7)} ${n(x + r + 3)} ${n(cy - r - 7)} ${n(x + r + 2)} ${n(cy)}L${n(x + r + 3)} ${n(cy + r + 8)}Q${x} ${n(cy + r + 13)} ${n(x - r - 3)} ${n(cy + r + 8)}Z" fill="${hair}"/>`;
+  if (style === "ponytail")
+    return `<path d="M${p(-0.62, -0.86)}C${p(-1.55, -0.95)} ${p(-1.75, 0.2)} ${p(-1.45, 1.05)}C${p(-1.38, 1.25)} ${p(-1.18, 1.3)} ${p(-1.1, 1.18)}C${p(-1.3, 0.5)} ${p(-1.05, -0.3)} ${p(-0.6, -0.55)}Z" fill="${hair}"/><path d="M${p(-1.05, -0.5)}C${p(-1.42, 0.05)} ${p(-1.4, 0.7)} ${p(-1.28, 1.1)}" fill="none" stroke="#6b5040" stroke-width="0.8"/>`;
+  return "";
+}
+
+function hairFront(x, cy, r, hair, style) {
+  const outer = n(r + 1.4);
+  const p = (dx, dy) => `${n(x + r * dx)} ${n(cy + r * dy)}`;
+  const crown = (side, hairline) =>
+    `<path d="M${n(x - outer)} ${n(cy + side)}V${n(cy)}A${outer} ${outer} 0 0 1 ${n(x + outer)} ${n(cy)}V${n(cy + side)}H${n(x + r - 1.5)}${hairline}Z" fill="${hair}"/>`;
+  if (style === "kid")
+    return (
+      crown(
+        2,
+        `C${p(0.95, -0.2)} ${p(0.7, -0.3)} ${p(0.5, -0.22)}Q${p(0.35, -0.38)} ${p(0.15, -0.2)}Q${p(0, -0.38)} ${p(-0.18, -0.2)}Q${p(-0.35, -0.38)} ${p(-0.5, -0.22)}C${p(-0.7, -0.3)} ${p(-0.95, -0.2)} ${n(x - r + 1.5)} ${n(cy + 2)}`,
+      ) +
+      `<path d="M${n(x + 1)} ${n(cy - outer + 0.5)}q2 -6 7 -4.5" fill="none" stroke="${hair}" stroke-width="2"/>`
+    );
+  if (style === "long")
+    return crown(
+      5,
+      `C${p(0.95, -0.3)} ${p(0.6, -0.55)} ${p(0.2, -0.58)}C${p(-0.15, -0.4)} ${p(-0.55, -0.15)} ${n(x - r + 1.5)} ${n(cy + 2)}V${n(cy + 5)}`,
+    );
+  if (style === "ponytail")
+    return (
+      crown(
+        3,
+        `C${p(0.95, -0.15)} ${p(0.75, -0.4)} ${p(0.45, -0.5)}C${p(0.1, -0.62)} ${p(-0.3, -0.45)} ${p(-0.55, -0.3)}C${p(-0.75, -0.2)} ${p(-0.95, -0.1)} ${n(x - r + 1.5)} ${n(cy + 3)}`,
+      ) +
+      `<path d="M${p(0.25, -0.56)}Q${p(-0.2, -0.98)} ${p(-0.62, -0.82)}M${p(-0.1, -0.5)}Q${p(-0.4, -0.75)} ${p(-0.66, -0.74)}" fill="none" stroke="#6b5040" stroke-width="0.8"/><ellipse cx="${n(x - r * 0.72)}" cy="${n(cy - r * 0.8)}" rx="3" ry="3.8" transform="rotate(-40 ${n(x - r * 0.72)} ${n(cy - r * 0.8)})" fill="#f2c14e"/>`
+    );
+  return crown(
+    3,
+    `C${p(0.95, -0.25)} ${p(0.75, -0.48)} ${p(0.4, -0.52)}Q${p(0.28, -0.36)} ${p(0.12, -0.3)}Q${p(0.02, -0.45)} ${p(-0.12, -0.5)}Q${p(-0.26, -0.33)} ${p(-0.38, -0.28)}Q${p(-0.5, -0.45)} ${p(-0.62, -0.48)}C${p(-0.85, -0.42)} ${p(-0.95, -0.2)} ${n(x - r + 1.5)} ${n(cy + 3)}`,
+  );
 }
 
 function person({
@@ -596,9 +627,7 @@ function person({
   const handY = n(hip - 2);
   const arms = `M${n(x - half + 1)} ${neck + 5}L${n(x - half - 3)} ${handY}M${n(x + half - 1)} ${neck + 5}L${n(x + half + 3)} ${handY}`;
   return [
-    hairStyle === "long"
-      ? `<path d="M${n(x - size.head - 2)} ${n(cy)}C${n(x - size.head - 3)} ${n(cy - size.head - 7)} ${n(x + size.head + 3)} ${n(cy - size.head - 7)} ${n(x + size.head + 2)} ${n(cy)}L${n(x + size.head + 3)} ${n(cy + size.head + 8)}Q${x} ${n(cy + size.head + 13)} ${n(x - size.head - 3)} ${n(cy + size.head + 8)}Z" fill="${hair}"/>`
-      : "",
+    hairBack(x, cy, size.head, hair, hairStyle),
     back,
     `<rect x="${n(x - leg - 1)}" y="${n(hip - 3)}" width="${leg}" height="${size.legs}" rx="3" fill="${pants}"/><rect x="${x + 1}" y="${n(hip - 3)}" width="${leg}" height="${size.legs}" rx="3" fill="${pants}"/>`,
     `<ellipse cx="${n(x - leg / 2 - 1.5)}" cy="${feet - 1}" rx="${n(leg * 0.72)}" ry="2.6" fill="#4a3c33"/><ellipse cx="${n(x + leg / 2 + 1.5)}" cy="${feet - 1}" rx="${n(leg * 0.72)}" ry="2.6" fill="#4a3c33"/>`,
@@ -761,7 +790,7 @@ function familyScene() {
           shirt: "#cf6f4f",
           pants: "#efe2c8",
           hair: "#3b2a22",
-          hairStyle: "bun",
+          hairStyle: "ponytail",
           hands: false,
           front: baby + holding,
         }),
