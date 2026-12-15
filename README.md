@@ -23,7 +23,7 @@ npm run preview
 
 ## Features
 
-- A clickable Japanese-style illustrated map of Kyoto and Osaka, drawn in SVG with streets, rivers, landmarks, seasonal details and all seven travelers from the two families, including the three children. Nara's landmarks are drawn for geographic reference only and are not part of the itinerary.
+- A clickable Japanese-style illustrated map of Kyoto and Osaka, drawn in SVG with streets, rivers, landmarks, seasonal details and all seven travelers from the two families, including the three children.
 - Each trip day has its own color, shared by the destination pins, transport routes, transport cards and the day legend on the map.
 - All 23 name labels are laid out together with spacing checks, and destination and family names are drawn above the transport routes, in both the phone overview and the zoomed-in view.
 - All 15 destinations, stations and stays and all 8 transport routes have a matching real photo, listed with its source, author and license.
