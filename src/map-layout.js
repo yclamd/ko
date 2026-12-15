@@ -76,7 +76,9 @@ export function layoutMapLabels(places, families) {
 
   for (const family of families) {
     if (!family.portrait) continue;
-    const { labelX, labelY } = family.portrait;
+    const { labelX, labelY, scale = 1 } = family.portrait;
+    const nameHeight = 25 * scale;
+    const childrenHeight = 18 * scale;
     labels.push(
       {
         id: `family-${family.id}`,
@@ -85,8 +87,9 @@ export function layoutMapLabels(places, families) {
         text: `${family.name} · ${family.members.length} 人`,
         x: labelX,
         y: labelY,
-        width: family.id === "dodo" ? 140 : 188,
-        height: 25,
+        width: (family.id === "dodo" ? 140 : 188) * scale,
+        height: nameHeight,
+        scale,
       },
       {
         id: `children-${family.id}`,
@@ -96,9 +99,10 @@ export function layoutMapLabels(places, families) {
           .map((child) => `${child.name} ${child.ageLabel}`)
           .join("・"),
         x: labelX,
-        y: labelY + 31,
-        width: family.id === "dodo" ? 100 : 240,
-        height: 18,
+        y: labelY + nameHeight / 2 + LABEL_GAP + 0.5 + childrenHeight / 2,
+        width: (family.id === "dodo" ? 100 : 240) * scale,
+        height: childrenHeight,
+        scale,
       },
     );
   }

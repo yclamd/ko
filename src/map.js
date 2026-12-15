@@ -29,8 +29,11 @@ function renderLabel(label) {
         : label.target
           ? `data-map-family="${label.target}"`
           : "";
-  return `<g class="map-label label-${label.kind}${label.kind === "place" ? " map-place-label" : ""}" data-label-id="${label.id}" transform="translate(${label.x} ${label.y})" ${action} aria-hidden="true">
-    <rect class="map-label-box" x="${-label.width / 2}" y="${-label.height / 2}" width="${label.width}" height="${label.height}" rx="${label.kind === "city" ? 8 : 9}"/>
+  const scale = label.scale || 1;
+  const width = label.width / scale;
+  const height = label.height / scale;
+  return `<g class="map-label label-${label.kind}${label.kind === "place" ? " map-place-label" : ""}" data-label-id="${label.id}" transform="translate(${label.x} ${label.y})${scale === 1 ? "" : ` scale(${scale})`}" ${action} aria-hidden="true">
+    <rect class="map-label-box" x="${-width / 2}" y="${-height / 2}" width="${width}" height="${height}" rx="${label.kind === "city" ? 8 : 9}"/>
     <text class="map-label-text${label.kind === "place" ? " place-name" : ""}" text-anchor="middle" dominant-baseline="central">${label.text}</text>
   </g>`;
 }

@@ -122,10 +122,11 @@ function cityBlocks() {
   };
   grid(628, 880, 40, 372, 26, 18, 5);
   grid(150, 445, 300, 690, 28, 20, 5);
+  grid(452, 570, 482, 690, 28, 20, 5);
   return `<g fill="#ede1c5" stroke="#e1d1ae" stroke-width="0.8">${cells.join("")}</g>`;
 }
 
-const parks = `<path d="M-5 -5H628V380L700 392V440L600 446H446V300H-5Z" fill="#e4edcb" stroke="none"/><g fill="${PARK}" stroke="${PARK_EDGE}"><rect x="648" y="72" width="68" height="40" rx="8"/><rect x="338" y="404" width="124" height="120" rx="26"/><path d="M446 705V472C470 448 520 442 566 448C640 458 700 442 780 446C840 449 878 440 905 432V705Z"/></g>`;
+const parks = `<path d="M-5 -5H628V372H905V524H575V476H446V300H-5Z" fill="#e4edcb" stroke="none"/><g fill="${PARK}" stroke="${PARK_EDGE}"><rect x="648" y="72" width="68" height="40" rx="8"/><rect x="338" y="404" width="124" height="120" rx="26"/><path d="M575 705V537C592 521 627 516 659 521C711 528 753 516 809 519C851 521 877 515 905 509V705Z"/></g>`;
 
 function paddies() {
   const rand = random(23);
@@ -145,6 +146,10 @@ function paddies() {
   for (let x = 644; x < 890; x += 38) {
     field(x, 398, 34, 17);
     field(x + 5, 419, 30, 15);
+  }
+  for (let x = 606; x < 880; x += 37) {
+    field(x, 448, 33, 18);
+    field(x + 6, 472, 30, 17);
   }
   return `<g fill="#dbe9bd" stroke="#c4d79d" stroke-width="0.8">${fields}</g><path d="${rows}" stroke="#b5cf8c" stroke-width="0.7" stroke-dasharray="2 2"/>`;
 }
@@ -168,7 +173,7 @@ const rivers = [
   ),
 ].join("");
 
-const roads = `<g fill="none" stroke="#fffaf0" stroke-width="3.6"><path d="M700 40V372M664 40V372M628 104H846M628 242H860"/><path d="M332 300C328 380 304 450 300 520L296 690M150 470H445M150 600H385"/></g>`;
+const roads = `<g fill="none" stroke="#fffaf0" stroke-width="3.6"><path d="M700 40V372M664 40V372M628 104H846M628 242H860"/><path d="M332 300C328 380 304 450 300 520L296 690M150 470H570M150 600H570M512 476V690"/></g>`;
 
 const coast =
   "M-5 300C14 302 30 312 36 330C42 350 38 380 38 410C38 440 36 470 36 500C36 540 66 568 110 584C150 598 172 620 176 652C178 674 180 692 182 705H-5Z";
@@ -497,11 +502,16 @@ const scenery = [
   [466, 320, 6, 1],
   [524, 168, 5, 0],
   [250, 228, 6, 0],
-  [300, 176, 6, 2],
-  [410, 140, 6, 1],
+  [330, 196, 6, 2],
+  [428, 112, 6, 1],
   [64, 236, 6, 2],
   [370, 262, 5, 0],
   [28, 140, 6, 1],
+  [530, 520, 5, 1],
+  [476, 642, 5, 2],
+  [560, 664, 5, 0],
+  [884, 478, 6, 1],
+  [592, 468, 5, 2],
 ]
   .map(([x, y, size, tone]) => tree(x, y, size, tone))
   .concat(
@@ -510,15 +520,20 @@ const scenery = [
       [458, 470],
       [180, 226],
       [420, 280],
+      [642, 500],
+      [848, 504],
+      [490, 560],
     ].map(([x, y]) => azalea(x, y)),
     [
       [476, 106],
       [458, 232],
       [590, 440],
-      [352, 128],
+      [384, 136],
       [392, 206],
       [130, 240],
       [210, 275],
+      [612, 500],
+      [868, 496],
     ].map(([x, y]) => farmhouse(x, y)),
   )
   .join("");
@@ -577,7 +592,6 @@ const manekiNeko = (x, y, scale = 1) =>
     scale,
   );
 
-const FAMILY_SCALE = 0.8;
 const ADULT = { head: 19, torso: 40, legs: 38, width: 32 };
 const KID4 = { head: 15.5, torso: 24, legs: 21, width: 22 };
 const KID2 = { head: 14, torso: 19, legs: 16, width: 19 };
@@ -712,26 +726,28 @@ function familyScene() {
   const portrait = (id) => families.find((family) => family.id === id).portrait;
   const dodo = portrait("dodo");
   const mulan = portrait("mulan");
-  const feet = dodo.labelY - 18;
-  const pole = (dodo.x + dodo.width / 2 + mulan.x - mulan.width / 2) / 2;
-  const dad = dodo.x - 47;
-  const boy = dodo.x - 4;
-  const mom = dodo.x + 39;
-  const papa = mulan.x - 62;
-  const son = mulan.x - 18;
-  const mama = mulan.x + 34;
+  const scale = dodo.scale;
+  const people = n(1.18 * scale);
+  const feet = n(dodo.labelY - 18 * scale);
+  const dad = dodo.x - 43;
+  const boy = dodo.x;
+  const mom = dodo.x + 43;
+  const papa = mulan.x - 51.5;
+  const son = mulan.x - 7.5;
+  const mama = mulan.x + 44.5;
+  const pole = n((dodo.x + 59 * people + mulan.x - 67.5 * people) / 2);
   const momNeck = feet - ADULT.legs - ADULT.torso;
   const flowers = [
-    [dodo.x - 95, feet - 6, "#fff"],
-    [dodo.x - 80, feet + 8, "#f6c443"],
-    [dodo.x - 102, feet + 14, "#f19fb6"],
-    [mulan.x + 100, feet - 4, "#fff"],
-    [mulan.x + 92, feet + 10, "#f6c443"],
-    [mulan.x + 106, feet + 18, "#f19fb6"],
+    [dodo, -95, -6, "#fff"],
+    [dodo, -80, 8, "#f6c443"],
+    [dodo, -102, 14, "#f19fb6"],
+    [mulan, 112, -4, "#fff"],
+    [mulan, 104, 10, "#f6c443"],
+    [mulan, 118, 18, "#f19fb6"],
   ]
     .map(
-      ([x, y, color]) =>
-        `<circle cx="${x}" cy="${y}" r="2.2" fill="${color}" stroke="#d8c69a" stroke-width="0.6"/>`,
+      ([family, dx, dy, color]) =>
+        `<circle cx="${n(family.x + dx * scale)}" cy="${n(feet + dy * scale)}" r="2.2" fill="${color}" stroke="#d8c69a" stroke-width="0.6"/>`,
     )
     .join("");
   const baby = `<path d="M${mama - 4} ${momNeck + 16}C${mama - 6} ${momNeck + 30} ${mama + 20} ${momNeck + 34} ${mama + 22} ${momNeck + 20}C${mama + 20} ${momNeck + 10} ${mama} ${momNeck + 8} ${mama - 4} ${momNeck + 16}Z" fill="#fbf3e1"/><circle cx="${mama + 10}" cy="${momNeck + 8}" r="10" fill="${SKIN}"/>${face(mama + 10, momNeck + 8, 10, false)}<path d="M${mama} ${momNeck + 5}C${mama} ${momNeck - 6} ${mama + 20} ${momNeck - 6} ${mama + 20} ${momNeck + 5}Z" fill="#f4a6b8"/><path d="M${mama - 3} ${momNeck + 5}H${mama + 23}" stroke="#e48aa0" stroke-width="2.4"/>`;
@@ -745,21 +761,27 @@ function familyScene() {
     `<g transform="translate(${cx} ${base}) scale(${scale}) translate(${-cx} ${-base})">${body}</g>`;
   const meadow =
     [
-      [dodo.x - 100, feet - 112, 7, 2],
-      [mulan.x + 100, feet - 122, 7, 0],
-      [dodo.x - 96, feet - 30, 6, 1],
-      [mulan.x + 98, feet - 26, 6, 2],
+      [dodo, -100, -112, 7, 2],
+      [mulan, 104, -122, 7, 0],
+      [dodo, -96, -30, 6, 1],
+      [mulan, 110, -26, 6, 2],
     ]
-      .map(([x, y, size, tone]) => tree(x, y, size, tone))
+      .map(([family, dx, dy, size, tone]) =>
+        tree(
+          n(family.x + dx * scale),
+          n(feet + dy * scale),
+          n(size * 0.85),
+          tone,
+        ),
+      )
       .join("") +
-    azalea(dodo.x - 88, feet + 4) +
-    azalea(mulan.x + 100, feet + 6);
-  const people = n(1.18 * FAMILY_SCALE);
+    azalea(n(dodo.x - 88 * scale), n(feet + 4 * scale)) +
+    azalea(n(mulan.x + 112 * scale), n(feet + 6 * scale));
   return (
-    `<ellipse cx="${(dodo.x + mulan.x) / 2}" cy="${feet + 2}" rx="${n(230 * FAMILY_SCALE)}" ry="16" fill="#c8dea1" stroke="none"/>` +
+    `<ellipse cx="${(dodo.x + mulan.x) / 2}" cy="${n(feet + 2 * scale)}" rx="${n(230 * scale)}" ry="${n(16 * scale)}" fill="#c8dea1" stroke="none"/>` +
     flowers +
     meadow +
-    grow(pole, feet + 2, FAMILY_SCALE, koinobori(pole, feet - 205, feet + 2)) +
+    grow(pole, feet + 2, scale, koinobori(pole, feet - 205, feet + 2)) +
     grow(
       dodo.x,
       feet,
@@ -852,7 +874,7 @@ function infoCard() {
     })
     .join("");
   const card = `<rect width="190" height="108" rx="10" fill="#fffaf0" stroke="${AI}" stroke-width="1.4"/><rect x="4.5" y="4.5" width="181" height="99" rx="7" fill="none" stroke="${AI}" stroke-width="0.6" opacity="0.6"/>${at(27, 29, `<g transform="rotate(-4)"><rect x="-14" y="-14" width="28" height="28" rx="5" fill="${SHU}" stroke="#b8452f"/><text y="7" text-anchor="middle" class="map-art-seal">旅</text></g>`)}<text x="49" y="27" class="map-art-heading">京阪旅行地圖</text><text x="49" y="42" class="map-art-sub">2027.4.24 — 5.1</text><path d="M12 52H178" stroke="${AI}" stroke-width="0.6" opacity="0.5"/><text x="12" y="66" class="map-art-legend-title">每日行程顏色</text>${cells}`;
-  return at(48, 74, card, 1.2) + manekiNeko(296, 118, 1.2);
+  return at(44, 70, card, 1.35) + manekiNeko(322, 118, 1.35);
 }
 
 export function renderMapArt() {
