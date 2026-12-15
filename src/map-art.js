@@ -298,18 +298,19 @@ const COUNTRYSIDE =
   "M-5 -5H628C632 100 622 200 628 260C632 300 626 340 630 372C700 378 780 366 840 374C870 378 890 370 905 372V524H575V476C540 470 490 482 446 474C452 420 440 360 448 300C380 306 320 294 250 300C180 306 100 294 -5 302Z";
 const MEADOW =
   "M575 705V537C592 521 627 516 659 521C711 528 753 516 809 519C851 521 877 515 905 509V705Z";
-const PARK_RECTS = [[444, 404, 118, 104, 26]];
+const PARK_RECTS = [[444, 420, 118, 104, 26]];
 const RIVERS = [
   [
-    "M640 396C600 384 560 378 520 378C480 378 450 386 420 396C370 410 330 432 290 446C250 460 210 462 170 456C130 450 90 444 36 442",
+    "M640 396C590 402 540 400 500 396C470 393 440 392 410 400C370 410 330 432 290 446C250 460 210 462 170 456C130 450 80 444 20 441",
     20,
+    { from: 10, to: 30 },
   ],
   [
     "M736 -4C738 50 744 100 754 140C762 175 766 210 766 250C766 290 760 320 742 345C722 370 690 390 640 396",
     9,
   ],
   [
-    "M520 -4C516 50 520 110 540 160C560 210 588 262 608 310C620 340 628 372 640 396",
+    "M520 -4C516 50 520 110 540 160C560 210 588 262 608 310C618 336 626 366 633 392",
     11,
   ],
 ];
@@ -464,12 +465,6 @@ function paddies(obstacles, countryside) {
   return `<g fill="#dbe9bd" stroke="#c4d79d" stroke-width="0.8">${fields}</g><path d="${rows}" stroke="#b5cf8c" stroke-width="0.7" stroke-dasharray="2 2"/>`;
 }
 
-function river(d, width) {
-  return `<path d="${d}" fill="none" stroke="${PARK}" stroke-width="${width + 9}"/><path d="${d}" fill="none" stroke="${WATER_EDGE}" stroke-width="${width + 2}"/><path d="${d}" fill="none" stroke="${WATER}" stroke-width="${width}"/><path d="${d}" fill="none" stroke="#d3edf3" stroke-width="${n(width * 0.22)}" stroke-dasharray="14 20"/>`;
-}
-
-const rivers = RIVERS.map(([d, width]) => river(d, width)).join("");
-
 const roads = `<path d="${ROADS.join("")}" fill="none" stroke="#fffaf0" stroke-width="3.6"/>`;
 
 const heading = ([ax, ay], [bx, by]) => {
@@ -502,7 +497,89 @@ function bridges() {
 const coast =
   "M-5 300C14 302 30 312 36 330C42 350 38 380 38 410C38 440 36 470 36 500C36 540 66 568 110 584C150 598 172 620 176 652C178 674 180 692 182 705H-5Z";
 
-const bay = `<path d="${coast}" fill="none" stroke="#f1e4c3" stroke-width="10"/><path d="${coast}" fill="url(#art-seigaiha)" stroke="${WATER_EDGE}" stroke-width="1.6"/><path d="M140 632L174 632" stroke="#7d8a8f" stroke-width="7"/><path d="M140 632L174 632" stroke="#e3e8e9" stroke-width="4.6"/>`;
+function along(d) {
+  const [points] = outline(d);
+  const lengths = [0];
+  for (let i = 1; i < points.length; i++)
+    lengths.push(
+      lengths[i - 1] +
+        Math.hypot(
+          points[i][0] - points[i - 1][0],
+          points[i][1] - points[i - 1][1],
+        ),
+    );
+  const point = (s) => {
+    const i = lengths.findIndex((length) => length >= s);
+    if (i === -1) return points.at(-1);
+    if (i === 0) return points[0];
+    const t = (s - lengths[i - 1]) / (lengths[i] - lengths[i - 1]);
+    return [
+      points[i - 1][0] + t * (points[i][0] - points[i - 1][0]),
+      points[i - 1][1] + t * (points[i][1] - points[i - 1][1]),
+    ];
+  };
+  const slice = (from, to) =>
+    [
+      point(from),
+      ...points.filter((_, i) => lengths[i] > from && lengths[i] < to),
+      point(to),
+    ]
+      .map(([x, y], i) => `${i ? "L" : "M"}${n(x)} ${n(y)}`)
+      .join("");
+  return { points, lengths, length: lengths.at(-1), slice };
+}
+
+const FLARE_START = 40;
+const FLARE_END = 48;
+const ease = (u) => u * u * (3 - 2 * u);
+
+function ribbon(d, width, flare, extra, color) {
+  const { points, lengths, length } = along(d);
+  const half = (s) => {
+    let w = width;
+    if (s < FLARE_START) w += (flare.from - width) * ease(1 - s / FLARE_START);
+    if (length - s < FLARE_END)
+      w += (flare.to - width) * ease(1 - (length - s) / FLARE_END);
+    return (w + extra) / 2;
+  };
+  const left = [];
+  const right = [];
+  points.forEach(([x, y], i) => {
+    const [ax, ay] = points[Math.max(0, i - 1)];
+    const [bx, by] = points[Math.min(points.length - 1, i + 1)];
+    const size = Math.hypot(bx - ax, by - ay);
+    const nx = (ay - by) / size;
+    const ny = (bx - ax) / size;
+    const h = half(lengths[i]);
+    left.push([x + nx * h, y + ny * h]);
+    right.unshift([x - nx * h, y - ny * h]);
+  });
+  const outlinePath = [...left, ...right]
+    .map(([x, y], i) => `${i ? "L" : "M"}${n(x)} ${n(y)}`)
+    .join("");
+  return `<path d="${outlinePath}Z" fill="${color}" stroke="none"/>`;
+}
+
+const riverLayer = (color, extra) =>
+  RIVERS.map(([d, width, flare]) =>
+    flare
+      ? ribbon(d, width, flare, extra, color)
+      : `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width + extra}"/>`,
+  ).join("");
+
+const riverHighlights = RIVERS.map(([d, width, flare]) => {
+  const { length, slice } = along(d);
+  return `<path d="${slice(flare ? FLARE_START : 0, length - (flare ? FLARE_END - 8 : 14))}" fill="none" stroke="#d3edf3" stroke-width="${n(width * 0.22)}" stroke-dasharray="14 20"/>`;
+}).join("");
+
+const waterways =
+  riverLayer(PARK, 9) +
+  `<path d="${coast}" fill="none" stroke="#f1e4c3" stroke-width="10"/>` +
+  riverLayer(WATER_EDGE, 2) +
+  `<path d="${coast}" fill="none" stroke="${WATER_EDGE}" stroke-width="3.2"/>` +
+  riverLayer(WATER, 0) +
+  riverHighlights +
+  `<path d="${coast}" fill="url(#art-seigaiha)" stroke="none"/><path d="M140 632L174 632" stroke="#7d8a8f" stroke-width="7"/><path d="M140 632L174 632" stroke="#e3e8e9" stroke-width="4.6"/>`;
 
 const hills =
   HILLS.map(
@@ -1354,5 +1431,5 @@ export function renderMapArt() {
     .join("");
   const obstacles = backgroundObstacles();
   const countryside = region(COUNTRYSIDE);
-  return `<g class="map-art" aria-hidden="true" stroke="${LINE}" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">${defs}<rect width="900" height="700" fill="${PAPER}" stroke="none"/>${cityBlocks(obstacles, countryside)}${parks}${paddies([...obstacles, ...countrysideObstacles()], countryside)}${rivers}${roads}${bridges()}${bay}${hills}${clouds}${scenery}${sights}${extras}${familyScene()}${infoCard()}${compass}<rect x="4.5" y="4.5" width="891" height="691" rx="10" fill="none" stroke="${AI}" stroke-width="1.6" opacity="0.45"/><rect x="9" y="9" width="882" height="682" rx="7" fill="none" stroke="${AI}" stroke-width="0.6" opacity="0.35"/></g>`;
+  return `<g class="map-art" aria-hidden="true" stroke="${LINE}" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">${defs}<rect width="900" height="700" fill="${PAPER}" stroke="none"/>${cityBlocks(obstacles, countryside)}${parks}${paddies([...obstacles, ...countrysideObstacles()], countryside)}${waterways}${roads}${bridges()}${hills}${clouds}${scenery}${sights}${extras}${familyScene()}${infoCard()}${compass}<rect x="4.5" y="4.5" width="891" height="691" rx="10" fill="none" stroke="${AI}" stroke-width="1.6" opacity="0.45"/><rect x="9" y="9" width="882" height="682" rx="7" fill="none" stroke="${AI}" stroke-width="0.6" opacity="0.35"/></g>`;
 }

@@ -384,7 +384,7 @@ export const places = [
     region: "osaka",
     symbol: "castle",
     x: 505,
-    y: 452,
+    y: 468,
     day: 6,
     time: "09:30–12:00",
     duration: "約 2.5 小時",
