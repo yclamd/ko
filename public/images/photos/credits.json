@@ -1,0 +1,202 @@
+[
+  {
+    "id": "arashiyama",
+    "file": "photos/arashiyama.jpg",
+    "title": "Arashiyama",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Arashiyama%2C_Part_II_-_Arashiyama7534.jpg/1280px-Arashiyama%2C_Part_II_-_Arashiyama7534.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Arashiyama,_Part_II_-_Arashiyama7534.jpg",
+    "author": "lumoplank",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "id": "gion",
+    "file": "photos/gion.jpg",
+    "title": "Gion",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/150124_Gion_Kyoto_Japan01s3.jpg/1280px-150124_Gion_Kyoto_Japan01s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:150124_Gion_Kyoto_Japan01s3.jpg",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
+  {
+    "id": "kiyomizu",
+    "file": "photos/kiyomizu.jpg",
+    "title": "Kiyomizu-dera",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Kiyomizu.jpg/1280px-Kiyomizu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Kiyomizu.jpg",
+    "author": "Jordy Meow",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "kyoto-station",
+    "file": "photos/kyoto-station.jpg",
+    "title": "Kyōto Station",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Kyoto-STA_Central.jpg/1280px-Kyoto-STA_Central.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Kyoto-STA_Central.jpg",
+    "author": "MaedaAkihiko",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "id": "inari",
+    "file": "photos/inari.jpg",
+    "title": "Fushimi Inari-taisha",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg/1280px-Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg",
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "umeda",
+    "file": "photos/umeda.jpg",
+    "title": "Umeda",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Osaka_Umeda_Sky_Building_Panoramablick_05.jpg/1280px-Osaka_Umeda_Sky_Building_Panoramablick_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Osaka_Umeda_Sky_Building_Panoramablick_05.jpg",
+    "author": "Zairon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "castle",
+    "file": "photos/castle.jpg",
+    "title": "Osaka Castle",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Osaka_Castle_03bs3200.jpg/1280px-Osaka_Castle_03bs3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
+  {
+    "id": "dotonbori",
+    "file": "photos/dotonbori.jpg",
+    "title": "Dōtonbori",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Osaka_Dotonbori_Ebisu_Bridge.jpg/1280px-Osaka_Dotonbori_Ebisu_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Osaka_Dotonbori_Ebisu_Bridge.jpg",
+    "author": "Type specimen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "shinsekai",
+    "file": "photos/shinsekai.jpg",
+    "title": "Tsūtenkaku",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/New_Tsutenkaku%2C_Osaka.jpg/1280px-New_Tsutenkaku%2C_Osaka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:New_Tsutenkaku,_Osaka.jpg",
+    "author": "Sakai Yayoi",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "id": "airport",
+    "file": "photos/airport.jpg",
+    "title": "Kansai International Airport",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%85%A8%E4%BD%93%E5%86%99%E7%9C%9F20220811.jpg/1280px-%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%85%A8%E4%BD%93%E5%86%99%E7%9C%9F20220811.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%85%A8%E4%BD%93%E5%86%99%E7%9C%9F20220811.jpg",
+    "author": "Ankou1192",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "shin-osaka",
+    "file": "photos/shin-osaka.jpg",
+    "title": "Shin-Ōsaka Station",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/IBA-Shinosaka-panoramic-view-2020.jpg/1280px-IBA-Shinosaka-panoramic-view-2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:IBA-Shinosaka-panoramic-view-2020.jpg",
+    "author": "Ibamoto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "usj",
+    "file": "photos/usj.jpg",
+    "title": "Universal Studios Japan",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Universal_Studios_in_Japan.jpg/1280px-Universal_Studios_in_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Universal_Studios_in_Japan.jpg",
+    "author": "Leeyj0401",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "kaiyukan",
+    "file": "photos/kaiyukan.jpg",
+    "title": "Osaka Aquarium Kaiyukan",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Kaiy%C5%ABkan.jpg/1280px-Kaiy%C5%ABkan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaiy%C5%ABkan.jpg",
+    "author": "Sakai Yayoi",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "id": "haruka-train",
+    "file": "photos/haruka-train.jpg",
+    "title": "Haruka (train)",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/JRW_281_Haruka_201200913.jpg/1280px-JRW_281_Haruka_201200913.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:JRW_281_Haruka_201200913.jpg",
+    "author": "Rsa",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "id": "shinkansen-train",
+    "file": "photos/shinkansen-train.jpg",
+    "title": "N700 Series Shinkansen",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Series-N700A-F20.jpg/1280px-Series-N700A-F20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Series-N700A-F20.jpg",
+    "author": "MaedaAkihiko",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "universal-city-station",
+    "file": "photos/universal-city-station.jpg",
+    "title": "Universal City Station",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Universal_City_Station_20190201-2.jpg/1280px-Universal_City_Station_20190201-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Universal_City_Station_20190201-2.jpg",
+    "author": "そらみみ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "osakako-station",
+    "file": "photos/osakako-station.jpg",
+    "title": "Ōsakakō Station",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/%E5%A4%A7%E9%98%AA%E6%B8%AF%E9%A7%85%E3%83%9B%E3%83%BC%E3%83%A0.jpg/1280px-%E5%A4%A7%E9%98%AA%E6%B8%AF%E9%A7%85%E3%83%9B%E3%83%BC%E3%83%A0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%98%AA%E6%B8%AF%E9%A7%85%E3%83%9B%E3%83%BC%E3%83%A0.jpg",
+    "author": "小田急4000系ファン",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "id": "nankai-train",
+    "file": "photos/nankai-train.jpg",
+    "title": "Nankai 50000 series",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Nankai50000Series01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": "https://commons.wikimedia.org/wiki/File:Nankai50000Series01.jpg",
+    "author": "Kansai explorer(talk / Contributions) at the Japanese Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "id": "kyoran",
+    "file": "photos/kyoran.jpg",
+    "title": "京蘭南山・官方室內實景",
+    "url": "https://s3-ap-northeast-1.amazonaws.com/triosky-airhost/uploads/production/house_picture/2787419/picture/1776652623-____-16.jpg",
+    "source": "https://kyoran.airhost.co/ja/houses/652035",
+    "author": "京蘭",
+    "license": "住宿方官方照片",
+    "licenseUrl": "https://kyoran.airhost.co/ja/houses/652035"
+  },
+  {
+    "id": "eslead",
+    "file": "photos/eslead.jpg",
+    "title": "ESLEAD HOTEL Namba Daikokucho・本館外觀",
+    "url": "https://www.eslead-hotel.com/web/wp-content/uploads/2024/11/daikoku-11s.jpg",
+    "source": "https://www.eslead-hotel.com/en/daikoku/",
+    "author": "ESLEAD HOTEL",
+    "license": "住宿方官方照片",
+    "licenseUrl": "https://www.eslead-hotel.com/en/daikoku/"
+  }
+]

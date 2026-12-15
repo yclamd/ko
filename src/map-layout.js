@@ -1,0 +1,156 @@
+const MAP_WIDTH = 900;
+const MAP_HEIGHT = 700;
+const LABEL_GAP = 9;
+
+export function labelBounds(label) {
+  return {
+    left: label.x - label.width / 2,
+    right: label.x + label.width / 2,
+    top: label.y - label.height / 2,
+    bottom: label.y + label.height / 2,
+  };
+}
+
+export function labelsOverlap(first, second, gap = 0) {
+  const a = labelBounds(first);
+  const b = labelBounds(second);
+  return (
+    a.left < b.right + gap &&
+    a.right + gap > b.left &&
+    a.top < b.bottom + gap &&
+    a.bottom + gap > b.top
+  );
+}
+
+function textWidth(text, fontSize = 13) {
+  return Math.ceil(
+    [...text].reduce(
+      (width, character) =>
+        width + (/[^\x00-\x7F]/.test(character) ? fontSize : fontSize * 0.67),
+      0,
+    ) + 24,
+  );
+}
+
+export function layoutMapLabels(places, families) {
+  const labels = [
+    {
+      id: "city-kyoto",
+      kind: "city",
+      text: "京 都",
+      x: 650,
+      y: 53,
+      width: 94,
+      height: 38,
+    },
+    {
+      id: "city-osaka",
+      kind: "city",
+      text: "大 阪",
+      x: 360,
+      y: 327,
+      width: 94,
+      height: 38,
+    },
+    {
+      id: "route-kyoto-osaka",
+      kind: "route",
+      target: "kyoto-osaka",
+      text: "東海道新幹線 · 約 13–15 分",
+      x: 440,
+      y: 215,
+      width: 196,
+      height: 27,
+    },
+    {
+      id: "route-haruka",
+      kind: "route",
+      target: "haruka",
+      text: "HARUKA · 約 75–80 分",
+      x: 108,
+      y: 471,
+      width: 170,
+      height: 27,
+    },
+  ];
+
+  for (const family of families) {
+    if (!family.portrait) continue;
+    const { labelX, labelY } = family.portrait;
+    labels.push(
+      {
+        id: `family-${family.id}`,
+        kind: "family",
+        target: family.id,
+        text: `${family.name} · ${family.members.length} 人`,
+        x: labelX,
+        y: labelY,
+        width: family.id === "dodo" ? 140 : 188,
+        height: 25,
+      },
+      {
+        id: `children-${family.id}`,
+        kind: "children",
+        target: family.id,
+        text: family.children
+          .map((child) => `${child.name} ${child.ageLabel}`)
+          .join("・"),
+        x: labelX,
+        y: labelY + 31,
+        width: family.id === "dodo" ? 100 : 240,
+        height: 18,
+      },
+    );
+  }
+
+  for (let i = 0; i < labels.length; i++) {
+    for (const other of labels.slice(i + 1)) {
+      if (labelsOverlap(labels[i], other, LABEL_GAP)) {
+        throw new Error(
+          `Reserved map labels overlap: ${labels[i].id}, ${other.id}`,
+        );
+      }
+    }
+  }
+
+  for (const place of places) {
+    const text = place.mapName || place.name;
+    const base = {
+      id: `place-${place.id}`,
+      kind: "place",
+      target: place.id,
+      text,
+      width: Math.max(72, textWidth(text)),
+      height: 27,
+    };
+    const candidates = [
+      [0, 56],
+      [0, 82],
+      [0, -65],
+      [-85, 55],
+      [85, 55],
+      [-115, 0],
+      [115, 0],
+      [-85, -55],
+      [85, -55],
+      [0, 110],
+    ];
+    const candidate = candidates
+      .map(([dx, dy]) => ({ ...base, x: place.x + dx, y: place.y + dy }))
+      .find((label) => {
+        const bounds = labelBounds(label);
+        return (
+          bounds.left >= 10 &&
+          bounds.right <= MAP_WIDTH - 10 &&
+          bounds.top >= 10 &&
+          bounds.bottom <= MAP_HEIGHT - 10 &&
+          !labels.some((existing) => labelsOverlap(existing, label, LABEL_GAP))
+        );
+      });
+    if (!candidate)
+      throw new Error(`No clear label position for ${place.name}`);
+    labels.push(candidate);
+  }
+
+  return labels;
+}

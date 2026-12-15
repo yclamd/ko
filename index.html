@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#254f46" />
+    <meta
+      name="description"
+      content="2027 年 4 月 24 日至 5 月 1 日，我們的京都大阪旅行手冊。一起用插畫地圖探索景點、查看每日行程與交通指引。"
+    />
+    <title>京都・大阪 2027｜我們的關西旅帖</title>
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至主要內容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="關西旅帖首頁"
+          ><span class="brand-mark" aria-hidden="true">旅</span
+          ><span>關西旅帖<small>OUR KANSAI DAYS</small></span></a
+        >
+        <nav aria-label="主要導覽">
+          <a class="nav-link active" href="#explore">插畫地圖</a
+          ><a class="nav-link" href="#itinerary">每日行程</a
+          ><a class="nav-link" href="#transport">交通指南</a
+          ><a class="nav-link" href="#prepare">旅前準備</a>
+        </nav>
+        <button class="button share-button" data-share>
+          <span data-icon="share"></span><span>分享旅帖</span>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero page-width" id="home" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <span class="eyebrow light">A JOURNEY WE'LL REMEMBER</span>
+          <div class="hero-date"><span></span> 2027.04.24 — 05.01</div>
+          <h1 id="hero-title">
+            京都的慢，<br />大阪的熱鬧。<span>一起，把日子過成風景。</span>
+          </h1>
+          <p>
+            走進古都的小巷，奔向城市的燈火。<br />這一次，和你們一起收藏關西的春天。
+          </p>
+          <a class="button button-light" href="#explore"
+            >展開我們的旅行 <span data-icon="arrow"></span
+          ></a>
+        </div>
+        <div class="hero-caption">
+          <span data-icon="pin"></span> 京都・東山
+          <span class="caption-line"></span> KYOTO, JAPAN
+        </div>
+        <span class="hero-stamp" aria-hidden="true">京 都<br />大 阪</span>
+      </section>
+      <div class="trip-strip page-width">
+        <div>
+          <span data-icon="calendar"></span
+          ><span
+            ><small>出發日曆</small
+            ><strong>4 月 24 日 <i>六</i> — 5 月 1 日 <i>六</i></strong></span
+          >
+        </div>
+        <div>
+          <span data-icon="sun"></span
+          ><span
+            ><small>留給旅行的時間</small
+            ><strong>8 天 7 夜 <em>慢慢玩，剛剛好</em></strong></span
+          >
+        </div>
+        <div>
+          <span data-icon="route"></span
+          ><span
+            ><small>我們的旅行路線 · 已定</small
+            ><strong>京都 3 晚 <b>→</b> 大阪 4 晚</strong></span
+          >
+        </div>
+        <span class="status-tag"><span></span> 旅行計畫中</span>
+      </div>
+
+      <section
+        class="page-width travel-facts"
+        id="travel-info"
+        aria-label="旅伴、航班與住宿資訊"
+      >
+        <details class="travel-disclosure">
+          <summary>
+            <span
+              ><strong>我們的 7 人旅行</strong
+              ><small>兩個家庭・4 段航班・京都 3 晚＋大阪 4 晚</small></span
+            ><span class="facts-expand">展開航班與住宿 <b>＋</b></span>
+          </summary>
+          <div id="travel-info-content"></div>
+        </details>
+        <p class="trip-priority">
+          <span data-icon="info"></span>
+          優先確認：京蘭南山晚到入住流程、多多家回程航班。詳情與查證來源請展開查看。
+        </p>
+      </section>
+      <section
+        class="section page-width"
+        id="explore"
+        aria-labelledby="map-title"
+      >
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">01 / A MAP OF OUR LITTLE ADVENTURE</span>
+            <h2 id="map-title">
+              下一站，想去哪裡？<span class="heading-doodle" aria-hidden="true"
+                >↝</span
+              >
+            </h2>
+            <p>把想去的地方放進地圖，點點插畫，看看我們的下一站。</p>
+          </div>
+          <div class="segmented" aria-label="地圖篩選">
+            <button class="selected" data-region="all" aria-pressed="true">
+              全部旅程</button
+            ><button data-region="kyoto" aria-pressed="false">京都</button
+            ><button data-region="osaka" aria-pressed="false">大阪</button>
+          </div>
+        </div>
+        <div class="map-layout">
+          <div class="map-paper">
+            <div class="map-topline">
+              <span><span class="map-dot"></span> OUR KANSAI EXPLORER</span
+              ><span>點景點看故事・點虛線看交通</span>
+            </div>
+            <div class="map-mobile-controls">
+              <span>我們的關西旅行地圖</span
+              ><button
+                id="map-zoom"
+                aria-pressed="false"
+                aria-label="放大插畫地圖"
+              >
+                ＋ 放大探索
+              </button>
+            </div>
+            <div
+              class="map-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="插畫地圖，可水平捲動"
+            >
+              <div id="illustrated-map"></div>
+            </div>
+            <div class="map-bottomline">
+              <span
+                ><i class="legend-place"></i> 旅程提案景點
+                <i class="legend-rail"></i> 交通路線</span
+              ><span
+                >插畫示意・非實際比例 <span aria-hidden="true">✳</span></span
+              >
+            </div>
+            <p class="mobile-map-tip">點插畫看詳情；放大後可左右滑動探索。</p>
+          </div>
+          <aside
+            class="detail-card"
+            id="map-detail"
+            aria-label="選取項目詳情"
+            aria-live="polite"
+          ></aside>
+        </div>
+        <div
+          class="map-quick-links"
+          id="map-quick-links"
+          aria-label="以清單選擇景點"
+        ></div>
+      </section>
+
+      <section
+        class="itinerary-section"
+        id="itinerary"
+        aria-labelledby="itinerary-title"
+      >
+        <div class="page-width section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">02 / EIGHT DAYS, COUNTLESS MEMORIES</span>
+              <h2 id="itinerary-title">一天一天，慢慢喜歡。</h2>
+              <p>不用趕路，每一天都有值得期待的小事。</p>
+            </div>
+            <button class="button button-outline" id="download-calendar">
+              <span data-icon="download"></span> 下載行事曆
+            </button>
+          </div>
+          <div class="day-controls">
+            <div
+              class="segmented"
+              id="family-filter"
+              aria-label="依家庭篩選行程"
+            ></div>
+            <span>行程為日本時間；航班另標當地時間</span>
+          </div>
+          <div
+            class="day-tabs"
+            id="day-tabs"
+            role="tablist"
+            aria-label="選擇旅程日期"
+          ></div>
+          <div id="day-panel" role="tabpanel" tabindex="0"></div>
+          <p class="proposal-note">
+            <span data-icon="info"></span>
+            已定資訊與提案分別標示；行程採日本時間（UTC+9），航班為各機場當地時間。票券與班次以最終預約為準。
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="section page-width"
+        id="transport"
+        aria-labelledby="transport-title"
+      >
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow"
+              >03 / GETTING THERE IS PART OF THE JOURNEY</span
+            >
+            <h2 id="transport-title">把路線理好，安心出發。</h2>
+            <p>從機場到古都，再到大阪。點選路線，看搭乘細節。</p>
+          </div>
+          <span class="small-note">車程為參考值・非 2027 班表</span>
+        </div>
+        <div class="transport-grid" id="transport-grid"></div>
+      </section>
+
+      <section
+        class="section page-width prepare-section"
+        id="prepare"
+        aria-labelledby="prepare-title"
+      >
+        <div class="prepare-intro">
+          <span class="eyebrow">04 / BEFORE WE GO</span>
+          <h2 id="prepare-title">期待旅行，<br />也準備好出發。</h2>
+          <p>把小事一件件打勾，<br />剩下的，就交給沿途的風景。</p>
+          <div class="check-progress">
+            <span id="check-count"></span>
+            <div class="progress-track"><span id="check-progress"></span></div>
+          </div>
+          <small>勾選僅儲存在這台裝置，不會同步給旅伴。</small>
+        </div>
+        <div class="checklist" id="checklist"></div>
+        <div class="packing-note">
+          <span class="note-spark" aria-hidden="true">✳</span
+          ><span class="eyebrow">A LITTLE REMINDER</span>
+          <h3>留一點空白，<br />給意料之外的喜歡。</h3>
+          <p>
+            航班與住宿地點已記錄。先確認京蘭南山晚到入住、分批抵達與多多家回程時刻，再慢慢挑選想去的地方。
+          </p>
+          <span class="note-signature">See you in Kansai.</span>
+        </div>
+      </section>
+
+      <section class="page-width source-note">
+        <details>
+          <summary>關於這份旅帖與資料來源 <span>＋</span></summary>
+          <p>
+            旅伴、航班時刻、住宿與跨城交通方式依提供資訊記錄；多多家回程時刻另標待核對。4/28
+            為分組意向，其餘景點與具體遊玩時段仍為提案。車程不含候車、步行與轉乘緩衝，實際時間請以出發時的官方資訊為準。地圖是插畫示意，導航請使用景點或路線詳情中的
+            Google Maps。
+          </p>
+          <p>
+            景點與交通參考：<a
+              href="https://kyoto.travel/en/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >京都市觀光協會</a
+            >、<a
+              href="https://www.westjr.co.jp/travel-information/en/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >JR 西日本</a
+            >、<a
+              href="https://osaka-info.jp/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >大阪觀光局</a
+            >。參考資料查閱日：2026/12/15；2027 時刻與票價未確認。
+          </p>
+          <p>
+            所有景點、車站、住宿與交通詳情均提供對應實景照片；照片為參考影像，不代表到訪當日季節、車型或已訂房型。
+          </p>
+          <ul class="photo-credits-list" id="photo-credits-list"></ul>
+          <p>
+            互動手繪地圖由 AI
+            生成插畫搭配本站熱點與路線呈現，為非等比例示意。照片來自
+            Unsplash：<a
+              href="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e"
+              target="_blank"
+              rel="noopener noreferrer"
+              >京都東山</a
+            >、<a
+              href="https://images.unsplash.com/photo-1478436127897-769e1b3f0f36"
+              target="_blank"
+              rel="noopener noreferrer"
+              >伏見稻荷</a
+            >、<a
+              href="https://images.unsplash.com/photo-1590559899731-a382839e5549"
+              target="_blank"
+              rel="noopener noreferrer"
+              >大阪新世界</a
+            >。插畫地圖為本站 SVG 繪製。
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer class="site-footer page-width">
+      <a class="brand" href="#home"
+        ><span class="brand-mark" aria-hidden="true">旅</span
+        ><span>關西旅帖<small>OUR KANSAI DAYS</small></span></a
+      >
+      <p>一起出發，也一起把回憶帶回家。</p>
+      <span>KYOTO & OSAKA · SPRING 2027</span>
+    </footer>
+    <dialog id="share-dialog" aria-labelledby="share-title">
+      <button
+        class="dialog-close icon-button"
+        data-close-dialog
+        aria-label="關閉視窗"
+      >
+        ×</button
+      ><span class="eyebrow">BETTER TOGETHER</span>
+      <h2 id="share-title">和旅伴，一起期待。</h2>
+      <p>複製旅帖連結，把這趟旅行傳給同行的人。</p>
+      <label for="share-url">旅帖連結</label>
+      <div class="share-input-row">
+        <input id="share-url" readonly /><button
+          class="button button-primary"
+          id="copy-link"
+        >
+          複製連結
+        </button>
+      </div>
+      <p class="local-share-note" id="local-share-note"></p>
+      <small>行程由網站統一呈現；清單勾選只保留在各自裝置。</small>
+    </dialog>
+    <dialog id="route-dialog" aria-labelledby="route-dialog-title">
+      <button
+        class="dialog-close icon-button"
+        data-close-dialog
+        aria-label="關閉視窗"
+      >
+        ×
+      </button>
+      <div id="route-dialog-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+  </body>
+</html>
