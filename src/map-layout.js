@@ -47,7 +47,7 @@ export function layoutMapLabels(places, families) {
       id: "city-osaka",
       kind: "city",
       text: "大 阪",
-      x: 306,
+      x: 314,
       y: 456,
       width: 94,
       height: 38,
