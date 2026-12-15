@@ -3391,6 +3391,23 @@ dialog > small {
   letter-spacing: 0.5px;
   fill: #2f4c74;
 }
+.map-art-city {
+  font: 600 22px var(--serif);
+  letter-spacing: 5px;
+  fill: #385848;
+}
+.map-art-tag {
+  font: 500 9px var(--sans);
+  fill: #6f7766;
+}
+.map-art .map-art-caption {
+  font: 600 10px var(--serif);
+  letter-spacing: 1px;
+  fill: #6b5a45;
+  paint-order: stroke;
+  stroke: #fffaf0;
+  stroke-width: 3px;
+}
 .painted-city-label text {
   font-family: var(--serif);
   font-size: 23px;

@@ -121,11 +121,11 @@ function cityBlocks() {
       }
   };
   grid(628, 880, 40, 372, 26, 18, 5);
-  grid(140, 440, 150, 640, 28, 20, 5);
+  grid(150, 505, 300, 690, 28, 20, 5);
   return `<g fill="#ede1c5" stroke="#e1d1ae" stroke-width="0.8">${cells.join("")}</g>`;
 }
 
-const parks = `<path d="M210 96L440 62H628V380L600 446H446L440 150H210Z" fill="#e4edcb" stroke="none"/><g fill="${PARK}" stroke="${PARK_EDGE}"><rect x="648" y="72" width="68" height="40" rx="8"/><rect x="298" y="282" width="124" height="120" rx="26"/><rect x="408" y="548" width="50" height="46" rx="12"/><path d="M446 705V472C470 448 520 442 566 448C640 458 700 442 780 446C840 449 878 440 905 432V705Z"/></g>`;
+const parks = `<path d="M452 56H628V380L700 392V500H515L505 300H452Z" fill="#e4edcb" stroke="none"/><g fill="${PARK}" stroke="${PARK_EDGE}"><path d="M-5 -5H452V300C420 296 380 302 340 298C300 294 260 300 220 298C180 296 140 302 100 298C60 294 30 300 -5 298Z"/><rect x="648" y="72" width="68" height="40" rx="8"/><rect x="383" y="404" width="124" height="120" rx="26"/><path d="M515 705V540C560 520 640 512 700 516C780 522 840 510 905 504V705Z"/></g>`;
 
 function paddies() {
   const rand = random(23);
@@ -136,13 +136,10 @@ function paddies() {
     for (let row = y + 4; row < y + h - 2; row += 4)
       rows += `M${x + 3} ${row}h${w - 6}`;
   };
-  for (let y = 72; y < 436; y += 23)
-    for (let x = 446; x < 616; x += 37) if (rand() > 0.22) field(x, y, 33, 18);
-  for (let x = 214; x < 430; x += 37) field(x, 114, 33, 16);
-  for (let x = 644; x < 890; x += 38) {
-    field(x, 398, 34, 17);
-    field(x + 5, 419, 30, 15);
-  }
+  for (let y = 62; y < 296; y += 23)
+    for (let x = 456; x < 616; x += 37) if (rand() > 0.22) field(x, y, 33, 18);
+  for (let y = 304; y < 492; y += 23)
+    for (let x = 512; x < 690; x += 37) if (rand() > 0.22) field(x, y, 33, 18);
   return `<g fill="#dbe9bd" stroke="#c4d79d" stroke-width="0.8">${fields}</g><path d="${rows}" stroke="#b5cf8c" stroke-width="0.7" stroke-dasharray="2 2"/>`;
 }
 
@@ -152,7 +149,7 @@ function river(d, width) {
 
 const rivers = [
   river(
-    "M640 396C600 392 570 375 540 352C510 328 488 300 460 284C430 268 400 256 360 250C320 244 290 243 250 241C200 238 150 235 110 235C80 235 60 236 36 236",
+    "M640 396C590 402 540 400 500 396C470 393 440 392 410 400C370 410 330 432 290 446C250 460 210 462 170 456C130 450 90 444 36 442",
     20,
   ),
   river(
@@ -165,21 +162,21 @@ const rivers = [
   ),
 ].join("");
 
-const roads = `<g fill="none" stroke="#fffaf0" stroke-width="3.6"><path d="M700 40V372M664 40V372M628 104H846M628 242H860"/><path d="M330 150C324 230 296 262 290 330L282 640M140 392H440M140 470H440"/></g>`;
+const roads = `<g fill="none" stroke="#fffaf0" stroke-width="3.6"><path d="M700 40V372M664 40V372M628 104H846M628 242H860"/><path d="M332 300C328 380 304 450 300 520L296 690M150 470H505M150 600H385"/></g>`;
 
 const coast =
-  "M-5 205C20 208 40 220 46 245C52 270 62 300 62 330C62 380 58 420 60 460C62 500 76 528 112 546C150 562 170 582 174 612C178 642 182 672 188 705H-5Z";
+  "M-5 300C14 302 30 312 36 330C42 350 38 380 38 410C38 440 36 470 36 500C36 540 66 568 110 584C150 598 172 620 176 652C178 674 180 692 182 705H-5Z";
 
-const bay = `<path d="${coast}" fill="none" stroke="#f1e4c3" stroke-width="10"/><path d="${coast}" fill="url(#art-seigaiha)" stroke="${WATER_EDGE}" stroke-width="1.6"/><path d="M140 622L176 619" stroke="#7d8a8f" stroke-width="7"/><path d="M140 622L176 619" stroke="#e3e8e9" stroke-width="4.6"/>`;
+const bay = `<path d="${coast}" fill="none" stroke="#f1e4c3" stroke-width="10"/><path d="${coast}" fill="url(#art-seigaiha)" stroke="${WATER_EDGE}" stroke-width="1.6"/><path d="M140 632L174 632" stroke="#7d8a8f" stroke-width="7"/><path d="M140 632L174 632" stroke="#e3e8e9" stroke-width="4.6"/>`;
 
-const hills = `<path d="M214 96C224 70 244 52 268 54C292 56 300 74 316 72C336 70 346 44 372 44C398 44 410 66 430 64C452 62 462 40 488 40C512 40 524 58 540 60V118H214Z" fill="#d2e3b4" stroke="#b2cd92"/><path d="M210 116C226 98 246 90 268 92C290 94 300 106 318 104C340 102 350 86 374 86C398 86 410 102 430 100C452 98 464 84 488 84C510 84 524 98 542 100V130C500 134 460 128 420 132C380 136 340 128 300 132C260 136 230 130 210 126Z" fill="#bcd69c" stroke="#9fc07f"/><path d="M520 40C534 22 552 10 576 10C600 10 610 26 630 24C650 22 662 6 688 6C714 6 724 24 744 22C766 20 778 8 802 8C828 8 838 24 858 22C878 20 890 12 905 12V54H520Z" fill="#d2e3b4" stroke="#b2cd92"/><path d="M508 56C524 40 542 32 564 34C586 36 596 46 612 44C632 42 642 28 666 28C690 28 700 44 720 42C740 40 752 28 774 28C798 28 810 42 830 40C850 38 866 30 905 30V64C860 66 800 58 740 62C680 66 620 58 560 62C540 63 522 60 508 58Z" fill="#bcd69c" stroke="#9fc07f"/><path d="M905 28V400C884 392 870 370 874 346C878 322 858 308 862 284C866 260 848 248 854 224C860 198 842 186 848 162C854 138 838 124 848 102C855 84 874 36 905 28Z" fill="#b8d498" stroke="#98bb79"/><path d="M446 198C452 176 470 160 490 162C506 164 512 176 520 178V200H446Z" fill="#bcd69c" stroke="#9fc07f"/><path d="M548 442C556 420 574 406 594 408C612 410 620 420 632 418V444H548Z" fill="#bcd69c" stroke="#9fc07f"/><path d="M262 104q8 -6 16 -2M400 94q9 -6 18 -2M600 40q9 -6 18 -2M780 38q8 -5 16 -2M876 150q-6 8 -2 16M868 270q-6 8 -2 16M470 182q6 -4 12 -1M582 424q6 -4 12 -1" fill="none" stroke="#8fb373" stroke-width="1.2"/>`;
+const hills = `<path d="M-5 54C14 30 40 16 70 18C100 20 112 40 132 38C156 36 170 12 200 12C230 12 244 34 266 32C290 30 302 10 330 10C358 10 372 30 392 30C414 30 430 18 455 20V70H-5Z" fill="#d2e3b4" stroke="#b2cd92"/><path d="M-5 76C16 60 40 52 64 54C88 56 100 68 120 66C144 64 156 48 182 48C208 48 220 64 242 62C266 60 278 46 304 46C330 46 342 62 364 60C386 58 400 48 425 48C440 48 450 52 455 54V92C410 96 360 88 310 92C260 96 210 88 160 92C110 96 60 88 -5 92Z" fill="#bcd69c" stroke="#9fc07f"/><path d="M520 40C534 22 552 10 576 10C600 10 610 26 630 24C650 22 662 6 688 6C714 6 724 24 744 22C766 20 778 8 802 8C828 8 838 24 858 22C878 20 890 12 905 12V54H520Z" fill="#d2e3b4" stroke="#b2cd92"/><path d="M508 56C524 40 542 32 564 34C586 36 596 46 612 44C632 42 642 28 666 28C690 28 700 44 720 42C740 40 752 28 774 28C798 28 810 42 830 40C850 38 866 30 905 30V64C860 66 800 58 740 62C680 66 620 58 560 62C540 63 522 60 508 58Z" fill="#bcd69c" stroke="#9fc07f"/><path d="M905 28V400C884 392 870 370 874 346C878 322 858 308 862 284C866 260 848 248 854 224C860 198 842 186 848 162C854 138 838 124 848 102C855 84 874 36 905 28Z" fill="#b8d498" stroke="#98bb79"/><path d="M455 195C461 173 479 157 499 159C515 161 521 173 529 175V197H455Z" fill="#bcd69c" stroke="#9fc07f"/><path d="M505 502C514 476 536 458 560 460C580 462 590 476 604 474C618 472 626 464 642 468V504H505Z" fill="#bcd69c" stroke="#9fc07f"/><path d="M770 602C790 562 830 538 868 542C890 544 900 552 905 558V604H770Z" fill="#c9df9f" stroke="#a9c983"/><path d="M60 40q8 -6 16 -2M300 34q9 -6 18 -2M140 80q8 -5 16 -2M600 40q9 -6 18 -2M780 38q8 -5 16 -2M876 150q-6 8 -2 16M868 270q-6 8 -2 16M480 180q6 -4 12 -1M540 482q6 -4 12 -1M830 562q8 -5 16 -2" fill="none" stroke="#8fb373" stroke-width="1.2"/>`;
 
 const clouds = [
-  goldCloud(300, 22, 96),
+  goldCloud(150, 18, 100),
   goldCloud(718, 46, 100),
-  goldCloud(420, 236, 90),
-  goldCloud(470, 395, 86),
-  goldCloud(836, 412, 62),
+  goldCloud(470, 140, 80),
+  goldCloud(500, 296, 80),
+  goldCloud(505, 470, 80),
 ].join("");
 
 const torii = (x, y, scale) =>
@@ -202,6 +199,17 @@ const ferrisWheel = (x, y, r, color, hub) => {
   }
   return `<path d="M${n(x - r * 0.55)} ${hub}L${x} ${y}L${n(x + r * 0.55)} ${hub}" stroke="#9aa3a6" stroke-width="2" fill="none"/><path d="${spokes}" stroke="#c9cfd2" stroke-width="0.8"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${color}" stroke-width="2.2"/>${cars}<circle cx="${x}" cy="${y}" r="2" fill="${color}"/>`;
 };
+
+function pagoda(wood = "#b9794f") {
+  let tiers = "";
+  for (let i = 0; i < 5; i++) {
+    const top = 26 - i * 13 - 8;
+    const body = 22 - 3 * i;
+    const eave = 42 - 5 * i;
+    tiers += `<rect x="${n(-body / 2)}" y="${top}" width="${body}" height="8" fill="${wood}"/><rect x="${n(-body / 2 + 3)}" y="${top + 2}" width="${n(body - 6)}" height="3" fill="#f3e6cf" stroke="none"/><path d="M${n(-eave / 2)} ${top - 1}Q${n(-eave / 4)} ${top + 3} 0 ${top + 3}Q${n(eave / 4)} ${top + 3} ${n(eave / 2)} ${top - 1}L${n(body / 2 + 2)} ${top - 6}H${n(-body / 2 - 2)}Z" fill="#4e5960"/>`;
+  }
+  return `${tiers}<path d="M0 -38V-56" stroke="#9a7b45" stroke-width="2"/><path d="M-3 -44h6M-3 -48h6M-3 -52h6" stroke="#b8954f" stroke-width="1.4"/>`;
+}
 
 const ground = (rx = 46, plaza = false) =>
   `<ellipse cy="28" rx="${rx}" ry="11.5" fill="${plaza ? "#ebdfc2" : "#dbe8bf"}" stroke="${plaza ? "#d9c9a4" : "#c2d69f"}"/>`;
@@ -238,19 +246,11 @@ const landmarks = {
     );
   },
   gion() {
-    let tiers = "";
-    for (let i = 0; i < 5; i++) {
-      const top = 26 - i * 13 - 8;
-      const body = 22 - 3 * i;
-      const eave = 42 - 5 * i;
-      tiers += `<rect x="${n(-body / 2)}" y="${top}" width="${body}" height="8" fill="#b9794f"/><rect x="${n(-body / 2 + 3)}" y="${top + 2}" width="${n(body - 6)}" height="3" fill="#f3e6cf" stroke="none"/><path d="M${n(-eave / 2)} ${top - 1}Q${n(-eave / 4)} ${top + 3} 0 ${top + 3}Q${n(eave / 4)} ${top + 3} ${n(eave / 2)} ${top - 1}L${n(body / 2 + 2)} ${top - 6}H${n(-body / 2 - 2)}Z" fill="#4e5960"/>`;
-    }
     return (
       ground(50) +
       box(-50, 28, 18, 11, 9, ["#efdfc3", "#d3bd98", "#5f6b74"]) +
       box(30, 28, 18, 11, 9, ["#efdfc3", "#d3bd98", "#5f6b74"]) +
-      tiers +
-      `<path d="M0 -38V-56" stroke="#9a7b45" stroke-width="2"/><path d="M-3 -44h6M-3 -48h6M-3 -52h6" stroke="#b8954f" stroke-width="1.4"/>` +
+      pagoda() +
       lantern(-40, 10) +
       lantern(40, 10) +
       tree(-30, 32, 5, 2)
@@ -479,75 +479,67 @@ const farmhouse = (x, y) =>
   );
 
 const scenery = [
-  [306, 300, 7, 0],
-  [414, 300, 7, 1],
-  [306, 392, 7, 2],
-  [414, 392, 7, 0],
   [658, 84, 6, 0],
   [676, 102, 6, 2],
   [704, 86, 6, 1],
-  [416, 560, 6, 1],
-  [450, 562, 6, 0],
-  [432, 586, 6, 2],
   [726, 70, 5, 0],
-  [590, 392, 6, 2],
-  [300, 262, 5, 1],
-  [468, 132, 6, 0],
-  [604, 160, 6, 2],
-  [470, 424, 6, 1],
-  [222, 140, 5, 1],
-  [420, 140, 5, 2],
-  [476, 474, 9, 0],
-  [893, 468, 8, 2],
-  [888, 590, 9, 1],
-  [470, 612, 8, 0],
+  [390, 418, 7, 0],
+  [500, 418, 7, 1],
+  [388, 498, 6, 2],
+  [506, 498, 6, 0],
+  [466, 320, 6, 1],
+  [612, 470, 6, 2],
+  [524, 168, 5, 0],
+  [612, 556, 6, 0],
+  [640, 545, 5, 1],
+  [782, 598, 6, 2],
+  [884, 600, 6, 0],
+  [540, 664, 5, 1],
 ]
   .map(([x, y, size, tone]) => tree(x, y, size, tone))
   .concat(
     [
-      [302, 376],
-      [418, 376],
-      [880, 540],
-      [482, 548],
-      [612, 588],
-      [652, 470],
+      [386, 470],
+      [508, 470],
+      [624, 612],
+      [806, 660],
     ].map(([x, y]) => azalea(x, y)),
     [
       [476, 106],
-      [604, 128],
-      [612, 238],
-      [460, 318],
+      [458, 232],
+      [590, 440],
     ].map(([x, y]) => farmhouse(x, y)),
+    [pine(612, 650, 0.9)],
   )
   .join("");
 
 const extras = [
   at(
-    612,
-    200,
+    523,
+    239,
     `<path d="M-30 -5H20C28 -5 34 -1 36 5H-30Z" fill="#fffdf6"/><path d="M-30 1.5H35.2" stroke="#2c6cb5" stroke-width="1.8"/><g fill="#6d8ba3" stroke="none"><rect x="-26" y="-3.4" width="5" height="2.6" rx="1"/><rect x="-18" y="-3.4" width="5" height="2.6" rx="1"/><rect x="-10" y="-3.4" width="5" height="2.6" rx="1"/><rect x="-2" y="-3.4" width="5" height="2.6" rx="1"/><rect x="6" y="-3.4" width="5" height="2.6" rx="1"/></g>`,
     1,
   ),
   at(
-    24,
-    392,
+    18,
+    470,
     `<path d="M-10 6H10L7 10H-7Z" fill="#b07d55"/><path d="M0 6V-14" stroke="${LINE}"/><path d="M1 -13L11 4H1Z" fill="#fffaf0"/><path d="M-1 -10L-9 4H-1Z" fill="#f6c9b8"/>`,
   ),
   at(
-    28,
-    520,
+    20,
+    548,
     `<path d="M-14 2H14L10 8H-10Z" fill="#fffaf0"/><path d="M-8 2V-5H6V2Z" fill="${SHU}"/><path d="M-6 -3h3v2h-3zM0 -3h3v2h-3z" fill="#bfe0ea" stroke="none"/><path d="M-1 -5V-11"/><path d="M-1 -11L5 -9L-1 -7Z" fill="#f6c443"/><path d="M-16 12q4 -2 8 0t8 0t8 0t8 0" fill="none" stroke="#fff"/>`,
   ),
   at(
     36,
-    566,
+    580,
     `<g transform="rotate(-24)"><path d="M-12 -1.5H10Q14 -1.5 14 0T10 1.5H-12Z" fill="#fff"/><path d="M-2 -1.5L5 -9H7.5L4 -1.5M-2 1.5L5 9H7.5L4 1.5M-12 -1.5L-14.5 -6H-11L-8 -1.5" fill="#fff"/></g>`,
   ),
   at(
-    32,
-    300,
+    156,
+    683,
     `<path d="M-30 0C-24 -8 -6 -10 12 -7C20 -6 26 -3 30 -8L34 -14L33 0L36 10L28 4C22 8 4 10 -12 8C-22 7 -30 5 -30 0Z" fill="#5f7f9a"/><path d="M-26 2C-14 6 6 6 24 2" fill="none" stroke="#dbe9ef" stroke-width="1.2"/><g fill="#e9f3f7" stroke="none"><circle cx="-12" cy="-3" r="1.1"/><circle cx="-6" cy="-5" r="1.1"/><circle cx="0" cy="-3" r="1.1"/><circle cx="6" cy="-5" r="1.1"/><circle cx="12" cy="-3" r="1.1"/><circle cx="-3" cy="-7" r="1"/><circle cx="9" cy="-7" r="1"/></g><circle cx="-23" cy="-1.5" r="1.3" fill="#1f2a33" stroke="none"/><path d="M-29 2q3 2 6 1" fill="none"/>`,
-    0.68,
+    0.55,
   ),
   sticker(
     870,
@@ -560,17 +552,60 @@ const extras = [
     `<path d="M-4.5 0L0 10L4.5 0Z" fill="#e3b26e"/><path d="M-6 0C-8 -4 -3 -5 -2 -6C-4 -10 3 -12 3 -8C7 -7 6 -2 6 0Z" fill="#9cc56f"/>`,
   ),
   sticker(
-    430,
-    520,
+    510,
+    600,
     `<path d="M-7 10L4 -10M-1 11L9 -8" stroke="#a07a52" stroke-width="1.3"/><g fill="#e9b45c" stroke="#b9853a" stroke-width="0.8"><ellipse cx="-3.5" cy="3" rx="3.4" ry="2.6" transform="rotate(-60 -3.5 3)"/><ellipse cx="0" cy="-3" rx="3.4" ry="2.6" transform="rotate(-60 0 -3)"/><ellipse cx="3.5" cy="5" rx="3.4" ry="2.6" transform="rotate(-60 3.5 5)"/><ellipse cx="6.5" cy="-1" rx="3.4" ry="2.6" transform="rotate(-60 6.5 -1)"/></g>`,
   ),
-  at(
-    226,
-    66,
-    `<path d="M9 2Q16 -4 13 -12" stroke="${LINE}" stroke-width="7" fill="none"/><path d="M9 2Q16 -4 13 -12" stroke="#fffaf2" stroke-width="5" fill="none"/><ellipse cy="10" rx="11" ry="12" fill="#fffaf2"/><path d="M-9 -12L-7 -20L-2 -15M9 -12L7 -20L2 -15" fill="#fffaf2"/><circle cy="-6" r="10" fill="#fffaf2"/><circle cx="5" cy="-11" r="2.6" fill="#f0a35a" stroke="none"/><path d="M-5.5 -6q2 -2 4 0M1.5 -6q2 -2 4 0" fill="none"/><path d="M-1.5 -2.5q1.5 1.2 3 0" fill="none" stroke="#c0675a"/><path d="M-8 1H8" stroke="${SHU}" stroke-width="2.6"/><circle cy="4" r="2.4" fill="#e9c14f"/>`,
-  ),
-  `<rect x="392" y="256" width="144" height="22" rx="11" fill="#fffaf0" stroke="${AI}"/><text x="464" y="271" text-anchor="middle" class="map-art-distance">京都 ↔ 大阪 約 40 公里</text>`,
+  `<rect x="450" y="196" width="144" height="22" rx="11" fill="#fffaf0" stroke="${AI}"/><text x="522" y="211" text-anchor="middle" class="map-art-distance">京都 ↔ 大阪 約 40 公里</text>`,
 ].join("");
+
+const manekiNeko = (x, y) =>
+  at(
+    x,
+    y,
+    `<path d="M9 2Q16 -4 13 -12" stroke="${LINE}" stroke-width="7" fill="none"/><path d="M9 2Q16 -4 13 -12" stroke="#fffaf2" stroke-width="5" fill="none"/><ellipse cy="10" rx="11" ry="12" fill="#fffaf2"/><path d="M-9 -12L-7 -20L-2 -15M9 -12L7 -20L2 -15" fill="#fffaf2"/><circle cy="-6" r="10" fill="#fffaf2"/><circle cx="5" cy="-11" r="2.6" fill="#f0a35a" stroke="none"/><path d="M-5.5 -6q2 -2 4 0M1.5 -6q2 -2 4 0" fill="none"/><path d="M-1.5 -2.5q1.5 1.2 3 0" fill="none" stroke="#c0675a"/><path d="M-8 1H8" stroke="${SHU}" stroke-width="2.6"/><circle cy="4" r="2.4" fill="#e9c14f"/>`,
+  );
+
+const toro = (x, y) =>
+  at(
+    x,
+    y,
+    `<path d="M-1.5 0V-8M1.5 0V-8" stroke="#9aa0a3" stroke-width="1.6"/><rect x="-3.5" y="-12" width="7" height="5" fill="#c9cdcf"/><path d="M-5 -12H5L2 -15.5H-2Z" fill="#9aa0a3"/><path d="M-4 0H4" stroke="#9aa0a3" stroke-width="2"/>`,
+  );
+
+const deer = (x, y, flip = false, antlers = false) =>
+  at(
+    x,
+    y,
+    `<g transform="scale(${flip ? -1 : 1} 1)"><path d="M-7 3v8M-3 4v8M4 4v8M8 3v8" stroke="#8b5e3c" stroke-width="1.6"/><ellipse rx="10" ry="6" fill="#c8915e"/><path d="M-9.5 -2q-3.5 -1 -2.5 -4.5q2 2 2.5 4.5z" fill="#fff8ec" stroke="#c8915e"/><g fill="#f8ecd8" stroke="none"><circle cx="-4" cy="-2" r="1.1"/><circle cx="0" cy="-3" r="1.1"/><circle cx="4" cy="-2" r="1.1"/></g><path d="M6 -3L10 -11" stroke="${LINE}" stroke-width="7"/><path d="M6 -3L10 -11" stroke="#c8915e" stroke-width="5"/><path d="M8 -16l-5 -2.5l3.5 -0.5M14 -16.5l4 -2.5l-1 3" fill="#c8915e"/><circle cx="11" cy="-13" r="4.8" fill="#c8915e"/><circle cx="12.6" cy="-13.6" r="0.9" fill="#2d241e" stroke="none"/><circle cx="15.4" cy="-11.6" r="1" fill="#2d241e" stroke="none"/>${antlers ? `<path d="M9.5 -17.5v-6M9.5 -21l-3 -2.5M12.5 -17.5l2 -6M14 -21l3 -1.5" stroke="#a07850" stroke-width="1.3" fill="none"/>` : ""}</g>`,
+  );
+
+const nara =
+  at(565, 610, ground(36) + pagoda("#8a5a3c"), 1.15) +
+  at(
+    700,
+    625,
+    `<ellipse cy="28" rx="72" ry="12" fill="#e6dcc2" stroke="none"/><path d="M-62 28H62L55 17H-55Z" fill="#cfc6b2"/>` +
+      box(-52, 17, 96, 22, 22, ["#efe2c6", "#d4c09c", "#efe2c6"]) +
+      `<path d="M-46 17V-3M-34 17V-3M-22 17V-3M-10 17V-3M2 17V-3M14 17V-3M26 17V-3M38 17V-3" stroke="#9a6a45" stroke-width="1.6"/><path d="M-64 -2Q-6 3 52 -2L60 -6L46 -14H-50Z" fill="#56625c"/>` +
+      box(-36, -12, 66, 13, 16, ["#efe2c6", "#d4c09c", "#efe2c6"]) +
+      `<path d="M-14 -2Q-4 -14 6 -2Z" fill="#e3b94d" stroke="#b48a2c"/><path d="M-50 -22Q-6 -16 38 -22L46 -26L28 -44H-34Z" fill="#4f5b55"/><path d="M-34 -44H28" stroke="#3c4641" stroke-width="2.4"/><path d="M-36 -44q-3 -6 1 -9q2 4 -1 9zM30 -44q3 -6 -1 -9q-2 4 1 9z" fill="#e3b94d" stroke="#b48a2c" stroke-width="0.6"/>`,
+  ) +
+  at(
+    842,
+    618,
+    `<ellipse cy="26" rx="44" ry="10" fill="#dbe8bf" stroke="none"/>` +
+      box(-24, 20, 40, 15, 12, [SHU, "#b8452f", SHU]) +
+      `<path d="M-18 20V7M-6 20V7M6 20V7" stroke="#fff3df" stroke-width="1.4"/><path d="M-30 6Q-4 10 22 6L28 2L16 -10H-22Z" fill="#7a5a44"/><path d="M-22 -10H16" stroke="#5f4535" stroke-width="2"/>` +
+      toro(-38, 26) +
+      toro(-30, 32) +
+      toro(30, 32) +
+      toro(38, 26),
+  ) +
+  deer(632, 672) +
+  deer(776, 670, true, true) +
+  deer(866, 674) +
+  `<rect x="683" y="509" width="94" height="38" rx="8" fill="#fff9ebed" stroke="none"/><text x="730" y="535.5" text-anchor="middle" class="map-art-city">奈 良</text><text x="730" y="561" text-anchor="middle" class="map-art-tag">地理參考・未排入行程</text><text x="565" y="664" text-anchor="middle" class="map-art-caption">興福寺</text><text x="700" y="680" text-anchor="middle" class="map-art-caption">東大寺</text><text x="842" y="664" text-anchor="middle" class="map-art-caption">春日大社</text>`;
 
 const ADULT = { head: 19, torso: 40, legs: 38, width: 32 };
 const KID4 = { head: 15.5, torso: 24, legs: 21, width: 22 };
@@ -696,9 +731,9 @@ function koinobori(x, top, bottom) {
       top + 8,
       `<path d="M0 -4C20 -6 40 -2 62 -5L56 0L62 5C40 2 20 6 0 4Z" fill="#fffaf0"/><path d="M0 -2.4C20 -4 40 0 60 -3M0 0C20 -2 40 2 58 0M0 2.4C20 0 40 4 60 3" fill="none" stroke-width="1.5" stroke="${AI}"/><path d="M0 -1.2C20 -3 40 1 59 -1.5" fill="none" stroke="${SHU}" stroke-width="1.3"/><path d="M0 1.2C20 -1 40 3 59 1.5" fill="none" stroke="#e8c14a" stroke-width="1.3"/>`,
     ) +
-    carp(top + 24, 76, "#34404f", "#7f8a96", 3) +
-    carp(top + 44, 66, SHU, "#f6b3a3", -2) +
-    carp(top + 62, 54, "#3973c0", "#a9c7ee", 4)
+    carp(top + 22, 76, "#34404f", "#7f8a96", 3) +
+    carp(top + 39, 66, SHU, "#f6b3a3", -2) +
+    carp(top + 54, 54, "#3973c0", "#a9c7ee", 4)
   );
 }
 
@@ -715,12 +750,12 @@ function familyScene() {
   const mama = mulan.x + 34;
   const momNeck = feet - ADULT.legs - ADULT.torso;
   const flowers = [
-    [490, 640, "#fff"],
-    [520, 652, "#f6c443"],
-    [640, 646, "#f19fb6"],
-    [700, 652, "#fff"],
-    [860, 646, "#f6c443"],
-    [880, 660, "#f19fb6"],
+    [dodo.x - 95, feet - 6, "#fff"],
+    [dodo.x - 80, feet + 8, "#f6c443"],
+    [dodo.x - 102, feet + 14, "#f19fb6"],
+    [mulan.x + 100, feet - 4, "#fff"],
+    [mulan.x + 92, feet + 10, "#f6c443"],
+    [mulan.x + 106, feet + 18, "#f19fb6"],
   ]
     .map(
       ([x, y, color]) =>
@@ -738,22 +773,22 @@ function familyScene() {
     `<g transform="translate(${cx} ${feet}) scale(1.18) translate(${-cx} ${-feet})">${body}</g>`;
   const meadow =
     [
-      [522, 462, 6, 2],
-      [612, 456, 6, 0],
-      [850, 458, 6, 1],
-      [880, 520, 7, 0],
+      [dodo.x - 100, dodo.y - 30, 7, 2],
+      [mulan.x + 108, mulan.y - 40, 7, 0],
+      [dodo.x - 96, feet - 30, 6, 1],
+      [mulan.x + 104, feet - 26, 6, 2],
     ]
       .map(([x, y, size, tone]) => tree(x, y, size, tone))
       .join("") +
-    azalea(560, 470) +
-    azalea(830, 480);
+    azalea(dodo.x - 88, feet + 4) +
+    azalea(mulan.x + 100, feet + 6);
   return (
     `<ellipse cx="${(dodo.x + mulan.x) / 2}" cy="${feet + 2}" rx="230" ry="16" fill="#c8dea1" stroke="none"/>` +
     flowers +
     meadow +
     koinobori(
       (dodo.x + dodo.width / 2 + mulan.x - mulan.width / 2) / 2,
-      dodo.y - 146,
+      dodo.y - 123,
       feet + 2,
     ) +
     grow(
@@ -828,24 +863,22 @@ function familyScene() {
   );
 }
 
-const titleCard = `<rect x="14" y="14" width="190" height="74" rx="10" fill="#fffaf0" stroke="${AI}" stroke-width="1.4"/><rect x="18.5" y="18.5" width="181" height="65" rx="7" fill="none" stroke="${AI}" stroke-width="0.6" opacity="0.6"/>${at(46, 51, `<g transform="rotate(-4)"><rect x="-16" y="-16" width="32" height="32" rx="5" fill="${SHU}" stroke="#b8452f"/><text y="7.5" text-anchor="middle" class="map-art-seal">旅</text></g>`)}<text x="74" y="42" class="map-art-heading">京阪旅行地圖</text><text x="74" y="60" class="map-art-sub">2027.4.24 — 5.1</text><text x="74" y="76" class="map-art-note">兩家七人的春日小旅行</text>`;
-
 const compass = at(
   866,
   42,
   `<circle r="17" fill="#fffaf0" stroke="${AI}" stroke-width="1.2"/><path d="M-13 0L0 -3L13 0L0 3Z" fill="${AI}" opacity="0.4" stroke="none"/><path d="M0 -13L4 0L0 13L-4 0Z" fill="${AI}" stroke="none"/><path d="M0 -13L4 0H-4Z" fill="${SHU}" stroke="none"/><circle r="1.8" fill="#fffaf0" stroke="none"/><text y="-21" text-anchor="middle" class="map-art-compass">北</text>`,
 );
 
-function dayLegend() {
+function infoCard() {
   const cells = days
     .map((day, i) => {
       const [, month, date] = day.date.split("-");
-      const cx = 254 + (i % 4) * 51;
-      const cy = 661 + Math.floor(i / 4) * 17;
-      return `<circle cx="${cx}" cy="${cy}" r="6.6" fill="${dayColor(i + 1)}" stroke="#fffaf0" stroke-width="1.4"/><text x="${cx}" y="${cy + 3.1}" text-anchor="middle" class="map-art-day">${i + 1}</text><text x="${cx + 10}" y="${cy + 3.5}" class="map-art-date">${Number(month)}/${Number(date)}</text>`;
+      const cx = 718 + (i % 4) * 44;
+      const cy = 470 + Math.floor(i / 4) * 18;
+      return `<circle cx="${cx}" cy="${cy}" r="6.6" fill="${dayColor(i + 1)}" stroke="#fffaf0" stroke-width="1.4"/><text x="${cx}" y="${cy + 3.1}" text-anchor="middle" class="map-art-day">${i + 1}</text><text x="${cx + 9.5}" y="${cy + 3.5}" class="map-art-date">${Number(month)}/${Number(date)}</text>`;
     })
     .join("");
-  return `<rect x="238" y="632" width="218" height="56" rx="9" fill="#fffaf0" stroke="${AI}" stroke-width="1.2"/><text x="248" y="647" class="map-art-legend-title">每日行程顏色</text>${cells}`;
+  return `<rect x="700" y="392" width="190" height="108" rx="10" fill="#fffaf0" stroke="${AI}" stroke-width="1.4"/><rect x="704.5" y="396.5" width="181" height="99" rx="7" fill="none" stroke="${AI}" stroke-width="0.6" opacity="0.6"/>${at(727, 421, `<g transform="rotate(-4)"><rect x="-14" y="-14" width="28" height="28" rx="5" fill="${SHU}" stroke="#b8452f"/><text y="7" text-anchor="middle" class="map-art-seal">旅</text></g>`)}<text x="749" y="419" class="map-art-heading">京阪旅行地圖</text><text x="749" y="434" class="map-art-sub">2027.4.24 — 5.1</text><path d="M712 444H878" stroke="${AI}" stroke-width="0.6" opacity="0.5"/><text x="712" y="458" class="map-art-legend-title">每日行程顏色</text>${cells}${manekiNeko(690, 398)}`;
 }
 
 export function renderMapArt() {
@@ -853,5 +886,5 @@ export function renderMapArt() {
     .sort((a, b) => a.y - b.y)
     .map(landmark)
     .join("");
-  return `<g class="map-art" aria-hidden="true" stroke="${LINE}" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">${defs}<rect width="900" height="700" fill="${PAPER}" stroke="none"/>${cityBlocks()}${parks}${paddies()}${rivers}${roads}${bay}${hills}${clouds}${scenery}${sights}${extras}${familyScene()}${titleCard}${compass}${dayLegend()}<rect x="4.5" y="4.5" width="891" height="691" rx="10" fill="none" stroke="${AI}" stroke-width="1.6" opacity="0.45"/><rect x="9" y="9" width="882" height="682" rx="7" fill="none" stroke="${AI}" stroke-width="0.6" opacity="0.35"/></g>`;
+  return `<g class="map-art" aria-hidden="true" stroke="${LINE}" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">${defs}<rect width="900" height="700" fill="${PAPER}" stroke="none"/>${cityBlocks()}${parks}${paddies()}${rivers}${roads}${bay}${hills}${clouds}${scenery}${sights}${nara}${extras}${familyScene()}${infoCard()}${compass}<rect x="4.5" y="4.5" width="891" height="691" rx="10" fill="none" stroke="${AI}" stroke-width="1.6" opacity="0.45"/><rect x="9" y="9" width="882" height="682" rx="7" fill="none" stroke="${AI}" stroke-width="0.6" opacity="0.35"/></g>`;
 }
