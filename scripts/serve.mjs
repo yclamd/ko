@@ -47,9 +47,9 @@ http
     } catch {
       res
         .writeHead(404, { "Content-Type": "text/plain; charset=utf-8" })
-        .end("找不到這個頁面");
+        .end("Page not found");
     }
   })
   .listen(port, "0.0.0.0", () =>
-    console.log(`旅帖已開啟 → http://localhost:${port}`),
+    console.log(`Travel guide is running → http://localhost:${port}`),
   );

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "2027 京都大阪・旅伴共用的插畫旅行手冊",
+  "description": "Illustrated Kyoto & Osaka 2027 travel guide shared by our travel companions",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",

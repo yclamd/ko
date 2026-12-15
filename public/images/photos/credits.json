@@ -182,21 +182,21 @@
   {
     "id": "kyoran",
     "file": "photos/kyoran.jpg",
-    "title": "京蘭南山・官方室內實景",
+    "title": "Kyoran Nanzan – official interior photo",
     "url": "https://s3-ap-northeast-1.amazonaws.com/triosky-airhost/uploads/production/house_picture/2787419/picture/1776652623-____-16.jpg",
     "source": "https://kyoran.airhost.co/ja/houses/652035",
-    "author": "京蘭",
-    "license": "住宿方官方照片",
+    "author": "Kyoran",
+    "license": "Official photo from the accommodation",
     "licenseUrl": "https://kyoran.airhost.co/ja/houses/652035"
   },
   {
     "id": "eslead",
     "file": "photos/eslead.jpg",
-    "title": "ESLEAD HOTEL Namba Daikokucho・本館外觀",
+    "title": "ESLEAD HOTEL Namba Daikokucho – main building exterior",
     "url": "https://www.eslead-hotel.com/web/wp-content/uploads/2024/11/daikoku-11s.jpg",
     "source": "https://www.eslead-hotel.com/en/daikoku/",
     "author": "ESLEAD HOTEL",
-    "license": "住宿方官方照片",
+    "license": "Official photo from the accommodation",
     "licenseUrl": "https://www.eslead-hotel.com/en/daikoku/"
   }
 ]
