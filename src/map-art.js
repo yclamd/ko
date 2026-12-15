@@ -573,19 +573,26 @@ function hairBack(x, cy, r, hair, style) {
   return "";
 }
 
+const MALE_HAIR = {
+  side: (p) => [
+    `M${p(-1.04, 0.12)}C${p(-1.12, -0.45)} ${p(-0.92, -1)} ${p(-0.35, -1.12)}C${p(0.15, -1.22)} ${p(0.85, -1.08)} ${p(1.02, -0.55)}C${p(1.08, -0.3)} ${p(1.07, -0.05)} ${p(1.03, 0.12)}L${p(0.92, 0.12)}C${p(0.9, -0.1)} ${p(0.86, -0.25)} ${p(0.78, -0.3)}Q${p(0.72, -0.2)} ${p(0.6, -0.17)}C${p(0.35, -0.22)} ${p(-0.05, -0.42)} ${p(-0.38, -0.62)}Q${p(-0.55, -0.5)} ${p(-0.72, -0.42)}C${p(-0.86, -0.3)} ${p(-0.92, -0.1)} ${p(-0.92, 0.12)}Z`,
+    `M${p(-0.38, -0.62)}Q${p(-0.36, -0.85)} ${p(-0.26, -1.06)}M${p(-0.18, -0.74)}Q${p(0.2, -0.5)} ${p(0.5, -0.27)}`,
+  ],
+  fluffy: (p) => [
+    `M${p(-1.05, 0.15)}C${p(-1.16, -0.5)} ${p(-0.95, -1.12)} ${p(-0.3, -1.17)}C${p(0.3, -1.26)} ${p(1, -1.06)} ${p(1.07, -0.45)}C${p(1.1, -0.2)} ${p(1.08, 0)} ${p(1.04, 0.15)}L${p(0.94, 0.15)}C${p(0.93, -0.05)} ${p(0.88, -0.18)} ${p(0.8, -0.22)}Q${p(0.72, -0.1)} ${p(0.56, -0.12)}Q${p(0.47, -0.28)} ${p(0.3, -0.18)}Q${p(0.14, -0.36)} ${p(-0.1, -0.26)}C${p(-0.35, -0.38)} ${p(-0.6, -0.44)} ${p(-0.78, -0.32)}C${p(-0.9, -0.22)} ${p(-0.94, -0.05)} ${p(-0.94, 0.15)}Z`,
+    `M${p(-0.32, -0.86)}Q${p(-0.02, -0.62)} ${p(0.2, -0.3)}`,
+  ],
+};
+
 function hairFront(x, cy, r, hair, style) {
   const outer = n(r + 1.4);
   const p = (dx, dy) => `${n(x + r * dx)} ${n(cy + r * dy)}`;
   const crown = (side, hairline) =>
     `<path d="M${n(x - outer)} ${n(cy + side)}V${n(cy)}A${outer} ${outer} 0 0 1 ${n(x + outer)} ${n(cy)}V${n(cy + side)}H${n(x + r - 1.5)}${hairline}Z" fill="${hair}"/>`;
-  if (style === "kid")
-    return (
-      crown(
-        2,
-        `C${p(0.95, -0.2)} ${p(0.7, -0.3)} ${p(0.5, -0.22)}Q${p(0.35, -0.38)} ${p(0.15, -0.2)}Q${p(0, -0.38)} ${p(-0.18, -0.2)}Q${p(-0.35, -0.38)} ${p(-0.5, -0.22)}C${p(-0.7, -0.3)} ${p(-0.95, -0.2)} ${n(x - r + 1.5)} ${n(cy + 2)}`,
-      ) +
-      `<path d="M${n(x + 1)} ${n(cy - outer + 0.5)}q2 -6 7 -4.5" fill="none" stroke="${hair}" stroke-width="2"/>`
-    );
+  if (MALE_HAIR[style]) {
+    const [shape, strands] = MALE_HAIR[style](p);
+    return `<path d="${shape}" fill="${hair}"/><path d="${strands}" fill="none" stroke="#6b5040" stroke-width="0.9"/><path d="M${p(-0.2, -0.97)}Q${p(0.08, -1.07)} ${p(0.38, -0.98)}" fill="none" stroke="#fff" stroke-width="1.4" opacity="0.35"/>`;
+  }
   if (style === "long")
     return crown(
       5,
@@ -599,10 +606,7 @@ function hairFront(x, cy, r, hair, style) {
       ) +
       `<path d="M${p(0.25, -0.56)}Q${p(-0.2, -0.98)} ${p(-0.62, -0.82)}M${p(-0.1, -0.5)}Q${p(-0.4, -0.75)} ${p(-0.66, -0.74)}" fill="none" stroke="#6b5040" stroke-width="0.8"/><ellipse cx="${n(x - r * 0.72)}" cy="${n(cy - r * 0.8)}" rx="3" ry="3.8" transform="rotate(-40 ${n(x - r * 0.72)} ${n(cy - r * 0.8)})" fill="#f2c14e"/>`
     );
-  return crown(
-    3,
-    `C${p(0.95, -0.25)} ${p(0.75, -0.48)} ${p(0.4, -0.52)}Q${p(0.28, -0.36)} ${p(0.12, -0.3)}Q${p(0.02, -0.45)} ${p(-0.12, -0.5)}Q${p(-0.26, -0.33)} ${p(-0.38, -0.28)}Q${p(-0.5, -0.45)} ${p(-0.62, -0.48)}C${p(-0.85, -0.42)} ${p(-0.95, -0.2)} ${n(x - r + 1.5)} ${n(cy + 3)}`,
-  );
+  return "";
 }
 
 function person({
@@ -638,6 +642,9 @@ function person({
     hands
       ? `<circle cx="${n(x - half - 3)}" cy="${handY}" r="${n(armW * 0.55)}" fill="${SKIN}"/><circle cx="${n(x + half + 3)}" cy="${handY}" r="${n(armW * 0.55)}" fill="${SKIN}"/>`
       : "",
+    hairStyle === "long"
+      ? ""
+      : `<circle cx="${n(x - size.head + 0.6)}" cy="${n(cy + size.head * 0.22)}" r="${n(size.head * 0.2)}" fill="${SKIN}"/><circle cx="${n(x + size.head - 0.6)}" cy="${n(cy + size.head * 0.22)}" r="${n(size.head * 0.2)}" fill="${SKIN}"/>`,
     `<circle cx="${x}" cy="${n(cy)}" r="${size.head}" fill="${SKIN}"/>`,
     face(x, cy, size.head, glasses),
     hairFront(x, cy, size.head, hair, hairStyle),
@@ -735,7 +742,7 @@ function familyScene() {
         shirt: "#9aac78",
         pants: "#d7c299",
         hair: "#3b2b22",
-        hairStyle: "short",
+        hairStyle: "side",
         back: `<rect x="${dad - 25}" y="${dadNeck + 4}" width="16" height="26" rx="5" fill="#8a7458"/>`,
         front: straps(dad, dadNeck + 4, ADULT.width, "#6e5a44"),
       }) +
@@ -746,7 +753,7 @@ function familyScene() {
           shirt: "#f4c443",
           pants: "#33507a",
           hair: "#3b2b22",
-          hairStyle: "kid",
+          hairStyle: "fluffy",
           back: `<rect x="${boy - 13}" y="${kidNeck + 2}" width="26" height="22" rx="6" fill="#4f7fc0"/>`,
           front: straps(boy, kidNeck + 3, KID4.width, "#3a64a3"),
         }) +
@@ -770,7 +777,7 @@ function familyScene() {
         shirt: "#2f4a73",
         pants: "#8d8f95",
         hair: "#2f241e",
-        hairStyle: "short",
+        hairStyle: "side",
         glasses: true,
       }) +
         person({
@@ -780,7 +787,7 @@ function familyScene() {
           shirt: "#fffaf0",
           pants: "#9fd8c4",
           hair: "#3b2b22",
-          hairStyle: "kid",
+          hairStyle: "fluffy",
           front: `<path d="M${son - 6} ${sonNeck + 7}h12v${KID2.torso - 6}h-12z" fill="#9fd8c4"/><path d="M${son - 6} ${sonNeck + 7}L${son - 8} ${sonNeck + 1}M${son + 6} ${sonNeck + 7}L${son + 8} ${sonNeck + 1}" stroke="#7cc2ab" stroke-width="2"/>`,
         }) +
         person({
