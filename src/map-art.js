@@ -496,10 +496,10 @@ const scenery = [
   [458, 500, 6, 0],
   [466, 320, 6, 1],
   [524, 168, 5, 0],
-  [232, 120, 6, 0],
+  [250, 228, 6, 0],
   [300, 176, 6, 2],
   [410, 140, 6, 1],
-  [70, 210, 6, 2],
+  [64, 236, 6, 2],
   [370, 262, 5, 0],
   [28, 140, 6, 1],
 ]
@@ -508,14 +508,14 @@ const scenery = [
     [
       [342, 470],
       [458, 470],
-      [190, 200],
+      [180, 226],
       [420, 280],
     ].map(([x, y]) => azalea(x, y)),
     [
       [476, 106],
       [458, 232],
       [590, 440],
-      [262, 150],
+      [352, 128],
       [392, 206],
       [130, 240],
       [210, 275],
@@ -569,13 +569,15 @@ const extras = [
   `<rect x="450" y="196" width="144" height="22" rx="11" fill="#fffaf0" stroke="${AI}"/><text x="522" y="211" text-anchor="middle" class="map-art-distance">京都 ↔ 大阪 約 40 公里</text>`,
 ].join("");
 
-const manekiNeko = (x, y) =>
+const manekiNeko = (x, y, scale = 1) =>
   at(
     x,
     y,
     `<path d="M9 2Q16 -4 13 -12" stroke="${LINE}" stroke-width="7" fill="none"/><path d="M9 2Q16 -4 13 -12" stroke="#fffaf2" stroke-width="5" fill="none"/><ellipse cy="10" rx="11" ry="12" fill="#fffaf2"/><path d="M-9 -12L-7 -20L-2 -15M9 -12L7 -20L2 -15" fill="#fffaf2"/><circle cy="-6" r="10" fill="#fffaf2"/><circle cx="5" cy="-11" r="2.6" fill="#f0a35a" stroke="none"/><path d="M-5.5 -6q2 -2 4 0M1.5 -6q2 -2 4 0" fill="none"/><path d="M-1.5 -2.5q1.5 1.2 3 0" fill="none" stroke="#c0675a"/><path d="M-8 1H8" stroke="${SHU}" stroke-width="2.6"/><circle cy="4" r="2.4" fill="#e9c14f"/>`,
+    scale,
   );
 
+const FAMILY_SCALE = 0.8;
 const ADULT = { head: 19, torso: 40, legs: 38, width: 32 };
 const KID4 = { head: 15.5, torso: 24, legs: 21, width: 22 };
 const KID2 = { head: 14, torso: 19, legs: 16, width: 19 };
@@ -710,7 +712,8 @@ function familyScene() {
   const portrait = (id) => families.find((family) => family.id === id).portrait;
   const dodo = portrait("dodo");
   const mulan = portrait("mulan");
-  const feet = dodo.y + 82;
+  const feet = dodo.labelY - 18;
+  const pole = (dodo.x + dodo.width / 2 + mulan.x - mulan.width / 2) / 2;
   const dad = dodo.x - 47;
   const boy = dodo.x - 4;
   const mom = dodo.x + 39;
@@ -738,30 +741,29 @@ function familyScene() {
   const dadNeck = momNeck;
   const kidNeck = feet - KID4.legs - KID4.torso;
   const sonNeck = feet - KID2.legs - KID2.torso;
-  const grow = (cx, body) =>
-    `<g transform="translate(${cx} ${feet}) scale(1.18) translate(${-cx} ${-feet})">${body}</g>`;
+  const grow = (cx, base, scale, body) =>
+    `<g transform="translate(${cx} ${base}) scale(${scale}) translate(${-cx} ${-base})">${body}</g>`;
   const meadow =
     [
-      [dodo.x - 100, dodo.y - 30, 7, 2],
-      [mulan.x + 108, mulan.y - 40, 7, 0],
+      [dodo.x - 100, feet - 112, 7, 2],
+      [mulan.x + 100, feet - 122, 7, 0],
       [dodo.x - 96, feet - 30, 6, 1],
-      [mulan.x + 104, feet - 26, 6, 2],
+      [mulan.x + 98, feet - 26, 6, 2],
     ]
       .map(([x, y, size, tone]) => tree(x, y, size, tone))
       .join("") +
     azalea(dodo.x - 88, feet + 4) +
     azalea(mulan.x + 100, feet + 6);
+  const people = n(1.18 * FAMILY_SCALE);
   return (
-    `<ellipse cx="${(dodo.x + mulan.x) / 2}" cy="${feet + 2}" rx="230" ry="16" fill="#c8dea1" stroke="none"/>` +
+    `<ellipse cx="${(dodo.x + mulan.x) / 2}" cy="${feet + 2}" rx="${n(230 * FAMILY_SCALE)}" ry="16" fill="#c8dea1" stroke="none"/>` +
     flowers +
     meadow +
-    koinobori(
-      (dodo.x + dodo.width / 2 + mulan.x - mulan.width / 2) / 2,
-      dodo.y - 123,
-      feet + 2,
-    ) +
+    grow(pole, feet + 2, FAMILY_SCALE, koinobori(pole, feet - 205, feet + 2)) +
     grow(
       dodo.x,
+      feet,
+      people,
       person({
         x: dad,
         feet,
@@ -797,6 +799,8 @@ function familyScene() {
     ) +
     grow(
       mulan.x,
+      feet,
+      people,
       person({
         x: papa,
         feet,
@@ -842,12 +846,13 @@ function infoCard() {
   const cells = days
     .map((day, i) => {
       const [, month, date] = day.date.split("-");
-      const cx = 32 + (i % 4) * 44;
-      const cy = 92 + Math.floor(i / 4) * 18;
+      const cx = 18 + (i % 4) * 44;
+      const cy = 78 + Math.floor(i / 4) * 18;
       return `<circle cx="${cx}" cy="${cy}" r="6.6" fill="${dayColor(i + 1)}" stroke="#fffaf0" stroke-width="1.4"/><text x="${cx}" y="${cy + 3.1}" text-anchor="middle" class="map-art-day">${i + 1}</text><text x="${cx + 9.5}" y="${cy + 3.5}" class="map-art-date">${Number(month)}/${Number(date)}</text>`;
     })
     .join("");
-  return `<rect x="14" y="14" width="190" height="108" rx="10" fill="#fffaf0" stroke="${AI}" stroke-width="1.4"/><rect x="18.5" y="18.5" width="181" height="99" rx="7" fill="none" stroke="${AI}" stroke-width="0.6" opacity="0.6"/>${at(41, 43, `<g transform="rotate(-4)"><rect x="-14" y="-14" width="28" height="28" rx="5" fill="${SHU}" stroke="#b8452f"/><text y="7" text-anchor="middle" class="map-art-seal">旅</text></g>`)}<text x="63" y="41" class="map-art-heading">京阪旅行地圖</text><text x="63" y="56" class="map-art-sub">2027.4.24 — 5.1</text><path d="M26 66H192" stroke="${AI}" stroke-width="0.6" opacity="0.5"/><text x="26" y="80" class="map-art-legend-title">每日行程顏色</text>${cells}${manekiNeko(222, 66)}`;
+  const card = `<rect width="190" height="108" rx="10" fill="#fffaf0" stroke="${AI}" stroke-width="1.4"/><rect x="4.5" y="4.5" width="181" height="99" rx="7" fill="none" stroke="${AI}" stroke-width="0.6" opacity="0.6"/>${at(27, 29, `<g transform="rotate(-4)"><rect x="-14" y="-14" width="28" height="28" rx="5" fill="${SHU}" stroke="#b8452f"/><text y="7" text-anchor="middle" class="map-art-seal">旅</text></g>`)}<text x="49" y="27" class="map-art-heading">京阪旅行地圖</text><text x="49" y="42" class="map-art-sub">2027.4.24 — 5.1</text><path d="M12 52H178" stroke="${AI}" stroke-width="0.6" opacity="0.5"/><text x="12" y="66" class="map-art-legend-title">每日行程顏色</text>${cells}`;
+  return at(48, 74, card, 1.2) + manekiNeko(296, 118, 1.2);
 }
 
 export function renderMapArt() {
